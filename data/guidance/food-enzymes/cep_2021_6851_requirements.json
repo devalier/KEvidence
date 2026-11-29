@@ -20,12 +20,12 @@
    {
     "section": "Scope",
     "quote": "if some of the data stipulated in the guidance are not considered by the applicant as relevant to a particular case, they may be omitted provided that the omission is fully justified.",
-    "page": 2
+    "page": 6
    },
    {
     "section": "Structure",
     "quote": "Completion of Sections 1, 2 and 3 are required for all food enzymes regardless of source, while the requirements for data stipulated under Sections 4 and 5 may be waived in some circumstances (Table 1).",
-    "page": 2
+    "page": 7
    }
   ]
  },
@@ -103,7 +103,7 @@
   {
    "id": "FE-A-IDENTITY",
    "guidance_section": "Part A",
-   "guidance_page": 2,
+   "guidance_page": 7,
    "template_section": "S0",
    "scope": "dossier",
    "title": "Identity of the enzyme activity under application",
@@ -166,7 +166,7 @@
   {
    "id": "FE-1.1.7-IDENTITY",
    "guidance_section": "1.1.7",
-   "guidance_page": 4,
+   "guidance_page": 9,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Identity of the production organism",
@@ -235,7 +235,7 @@
   {
    "id": "FE-1.1.7-DEPOSIT",
    "guidance_section": "1.1.7",
-   "guidance_page": 5,
+   "guidance_page": 10,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Deposit of the production strain",
@@ -278,7 +278,7 @@
   {
    "id": "FE-1.1.1-WGS",
    "guidance_section": "1.1.1",
-   "guidance_page": 3,
+   "guidance_page": 7,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Whole genome sequence of the production strain",
@@ -346,7 +346,7 @@
   {
    "id": "FE-1.1.8-CONCERN",
    "guidance_section": "1.1.8",
-   "guidance_page": 5,
+   "guidance_page": 10,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Genes of potential concern in the WGS",
@@ -393,7 +393,7 @@
   {
    "id": "FE-1.1.9-AMR",
    "guidance_section": "1.1.9",
-   "guidance_page": 5,
+   "guidance_page": 10,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Antimicrobial resistance genes (bacteria)",
@@ -436,7 +436,7 @@
   {
    "id": "FE-1.1.10.1-QPS",
    "guidance_section": "1.1.10.1",
-   "guidance_page": 5,
+   "guidance_page": 11,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Qualified Presumption of Safety (QPS) status",
@@ -486,7 +486,7 @@
   {
    "id": "FE-1.1.10.2-NONQPS",
    "guidance_section": "1.1.10.2",
-   "guidance_page": 6,
+   "guidance_page": 11,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Toxigenicity and pathogenicity (non-QPS strains)",
@@ -534,7 +534,7 @@
   {
    "id": "FE-1.1.11-GM",
    "guidance_section": "1.1.11",
-   "guidance_page": 6,
+   "guidance_page": 11,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Genetic modification of the production strain",
@@ -610,7 +610,7 @@
   {
    "id": "FE-1.2-PRODUCTION",
    "guidance_section": "1.2",
-   "guidance_page": 8,
+   "guidance_page": 13,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Production process (microbial)",
@@ -661,7 +661,7 @@
   {
    "id": "FE-1.2.1-FERMENTATION",
    "guidance_section": "1.2.1",
-   "guidance_page": 8,
+   "guidance_page": 14,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Fermentation",
@@ -704,7 +704,7 @@
   {
    "id": "FE-1.2.2-DOWNSTREAM",
    "guidance_section": "1.2.2",
-   "guidance_page": 8,
+   "guidance_page": 14,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Downstream processing",
@@ -752,7 +752,7 @@
   {
    "id": "FE-1.2.3-PREPARATION",
    "guidance_section": "1.2.3",
-   "guidance_page": 8,
+   "guidance_page": 14,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Food enzyme preparation (only in specific cases)",
@@ -775,7 +775,7 @@
   {
    "id": "FE-1.3.1-PROPERTIES",
    "guidance_section": "1.3.1",
-   "guidance_page": 8,
+   "guidance_page": 14,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Properties of the food enzyme",
@@ -852,7 +852,7 @@
   {
    "id": "FE-1.3.2-CHEMICAL",
    "guidance_section": "1.3.2",
-   "guidance_page": 9,
+   "guidance_page": 15,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Chemical parameters of at least three batches",
@@ -927,7 +927,7 @@
   {
    "id": "FE-1.3.3-PURITY",
    "guidance_section": "1.3.3",
-   "guidance_page": 9,
+   "guidance_page": 16,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Purity (microbial)",
@@ -1004,7 +1004,7 @@
   {
    "id": "FE-1.3.4.1-VIABLE",
    "guidance_section": "1.3.4.1",
-   "guidance_page": 10,
+   "guidance_page": 16,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Absence of viable cells of the production strain",
@@ -1064,7 +1064,7 @@
   {
    "id": "FE-1.3.4.2-DNA",
    "guidance_section": "1.3.4.2",
-   "guidance_page": 10,
+   "guidance_page": 16,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Absence of DNA of the production strain",
@@ -1129,7 +1129,7 @@
   {
    "id": "FE-2.1-SOURCE",
    "guidance_section": "2.1",
-   "guidance_page": 11,
+   "guidance_page": 17,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Source of the food enzyme (plant)",
@@ -1191,7 +1191,7 @@
   {
    "id": "FE-2.2-PRODUCTION",
    "guidance_section": "2.2",
-   "guidance_page": 11,
+   "guidance_page": 17,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Production process (plant)",
@@ -1244,7 +1244,7 @@
   {
    "id": "FE-2.3.1-PROPERTIES",
    "guidance_section": "2.3.1",
-   "guidance_page": 12,
+   "guidance_page": 18,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Properties of the food enzyme",
@@ -1321,12 +1321,12 @@
   {
    "id": "FE-2.3.2-CHEMICAL",
    "guidance_section": "2.3.2",
-   "guidance_page": 9,
+   "guidance_page": 19,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Chemical parameters of at least three batches",
    "requirement": "For at least three batches representative of commercial production (preferably full-scale): enzyme activity (U/g), total protein, ash and water (% w/w), TOS calculated as 100 % – water – ash, and activity per mg TOS; the same data for any batch used in toxicological studies; methods and certificates of analysis identifying the test item.",
-   "quote": "Chemical characteristics should be provided for at least three batches of the food enzyme representative of those intended for commercialisation.",
+   "quote": "Enzymes from pilot-scale production are acceptable for those food enzymes in a pre-production stage of development, provided that the downstream processing is equivalent to production scale processes.",
    "guidance_anchors": [
     "Chemical characteristics should be provided for at least three batches of the food enzyme representative of those intended for commercialisation",
     "From these data, the percentage of TOS should be calculated (as 100% – % water – % ash)"
@@ -1396,7 +1396,7 @@
   {
    "id": "FE-2.3.3-PURITY",
    "guidance_section": "2.3.3",
-   "guidance_page": 12,
+   "guidance_page": 19,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Purity (plant)",
@@ -1460,7 +1460,7 @@
   {
    "id": "FE-3.1-SOURCE",
    "guidance_section": "3.1",
-   "guidance_page": 13,
+   "guidance_page": 20,
    "template_section": "S1",
    "scope": "dossier",
    "title": "Source of the food enzyme (animal)",
@@ -1515,7 +1515,7 @@
   {
    "id": "FE-3.2-PRODUCTION",
    "guidance_section": "3.2",
-   "guidance_page": 13,
+   "guidance_page": 20,
    "template_section": "S2",
    "scope": "dossier",
    "title": "Production process (animal)",
@@ -1561,7 +1561,7 @@
   {
    "id": "FE-3.3.1-PROPERTIES",
    "guidance_section": "3.3.1",
-   "guidance_page": 13,
+   "guidance_page": 21,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Properties of the food enzyme",
@@ -1628,12 +1628,12 @@
   {
    "id": "FE-3.3.2-CHEMICAL",
    "guidance_section": "3.3.2",
-   "guidance_page": 9,
+   "guidance_page": 21,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Chemical parameters of at least three batches",
    "requirement": "For at least three batches representative of commercial production (preferably full-scale): enzyme activity (U/g), total protein, ash and water (% w/w), TOS calculated as 100 % – water – ash, and activity per mg TOS; the same data for any batch used in toxicological studies; methods and certificates of analysis identifying the test item.",
-   "quote": "Chemical characteristics should be provided for at least three batches of the food enzyme representative of those intended for commercialisation.",
+   "quote": "From these data, the percentage of TOS should be calculated (as 100% – % water – % ash) and the enzyme activity/unit TOS determined.",
    "guidance_anchors": [
     "Chemical characteristics should be provided for at least three batches of the food enzyme representative of those intended for commercialisation",
     "From these data, the percentage of TOS should be calculated (as 100% – % water – % ash)"
@@ -1703,7 +1703,7 @@
   {
    "id": "FE-3.3.3-PURITY",
    "guidance_section": "3.3.3",
-   "guidance_page": 14,
+   "guidance_page": 22,
    "template_section": "S3",
    "scope": "dossier",
    "title": "Purity (animal)",
@@ -1765,7 +1765,7 @@
   {
    "id": "FE-4.1-EXEMPTION",
    "guidance_section": "4.1",
-   "guidance_page": 14,
+   "guidance_page": 22,
    "template_section": "S4",
    "scope": "dossier",
    "title": "Exemption from toxicity testing (if claimed)",
@@ -1788,7 +1788,7 @@
   {
    "id": "FE-4.2-TESTITEM",
    "guidance_section": "4.2",
-   "guidance_page": 15,
+   "guidance_page": 23,
    "template_section": "S4",
    "scope": "dossier",
    "title": "Test item representative of the commercial batches",
@@ -1809,7 +1809,7 @@
   {
    "id": "FE-4.3-GENOTOX",
    "guidance_section": "4.3",
-   "guidance_page": 15,
+   "guidance_page": 23,
    "template_section": "S4",
    "scope": "dossier",
    "title": "Genotoxicity (in vitro battery)",
@@ -1848,7 +1848,7 @@
   {
    "id": "FE-4.4-90DAY",
    "guidance_section": "4.4",
-   "guidance_page": 16,
+   "guidance_page": 24,
    "template_section": "S4",
    "scope": "dossier",
    "title": "Repeated dose 90-day oral toxicity study",
@@ -1894,7 +1894,7 @@
   {
    "id": "FE-4.5-ALLERGEN",
    "guidance_section": "4.5",
-   "guidance_page": 16,
+   "guidance_page": 25,
    "template_section": "S4",
    "scope": "dossier",
    "title": "Allergenicity",
@@ -1948,7 +1948,7 @@
   {
    "id": "FE-5.1-USE",
    "guidance_section": "5.1",
-   "guidance_page": 17,
+   "guidance_page": 25,
    "template_section": "S5",
    "scope": "dossier",
    "title": "Intended uses and use levels",
@@ -1993,7 +1993,7 @@
   {
    "id": "FE-5.2-REMOVAL",
    "guidance_section": "5.2",
-   "guidance_page": 17,
+   "guidance_page": 26,
    "template_section": "S5",
    "scope": "dossier",
    "title": "Removal / absence of transfer of TOS (if claimed)",
@@ -2017,7 +2017,7 @@
   {
    "id": "FE-5.4-EXPOSURE",
    "guidance_section": "5.4",
-   "guidance_page": 18,
+   "guidance_page": 27,
    "template_section": "S5",
    "scope": "dossier",
    "title": "Dietary exposure estimate (FEIM)",
@@ -2064,7 +2064,7 @@
   {
    "id": "FE-5.5-RISK",
    "guidance_section": "5.5",
-   "guidance_page": 18,
+   "guidance_page": 27,
    "template_section": "S5",
    "scope": "dossier",
    "title": "Risk characterisation (margin of exposure)",
