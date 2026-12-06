@@ -112,9 +112,19 @@ def mail_transport() -> str:
     return "console"
 
 
+SMTP_TLS_MODES = ("starttls", "ssl", "none")
+
+
+def smtp_tls_mode() -> str:
+    return os.getenv("SMTP_TLS", "starttls").strip().lower()
+
+
 def check_configuration() -> list[str]:
-    """Problems that make the deployment unsafe. In production they stop the server from starting."""
+    """Problems that make the deployment unsafe. They stop the server from starting."""
     problems = []
+    if mail_transport() == "smtp" and smtp_tls_mode() not in SMTP_TLS_MODES:
+        # A typo must not silently send the SMTP password and sign-in links in clear text.
+        problems.append(f"SMTP_TLS must be one of {', '.join(SMTP_TLS_MODES)} (got {os.getenv('SMTP_TLS')!r})")
     if production():
         if not app_url().startswith("https://"):
             problems.append("APP_URL must be the public https:// URL in production")
@@ -419,7 +429,9 @@ def send_sign_in_link(email: str, link: str) -> None:
         msg.set_content(text)
         msg.add_alternative(body_html, subtype="html")
         host, port = os.environ["SMTP_HOST"], int(os.getenv("SMTP_PORT", "587"))
-        mode = os.getenv("SMTP_TLS", "starttls").lower()
+        mode = smtp_tls_mode()
+        if mode not in SMTP_TLS_MODES:
+            raise ConfigurationError(f"SMTP_TLS must be one of {', '.join(SMTP_TLS_MODES)}")
         context = ssl.create_default_context()
         if mode == "ssl":
             server = smtplib.SMTP_SSL(host, port, timeout=15, context=context)
