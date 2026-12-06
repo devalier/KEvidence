@@ -10,7 +10,8 @@ Both go through this module, which
   with a public address and the connection with an internal one (DNS rebinding).
 
 When the deployment reaches the internet through an outbound proxy (HTTPS_PROXY and friends), the proxy does
-the name resolution, so pinning is not possible; the checks above still run on whatever resolves locally.
+the name resolution, so pinning is not possible for requests it carries; the checks above still run on whatever
+resolves locally. Requests the proxy does not carry (a scheme with no proxy set, NO_PROXY hosts) stay pinned.
 """
 
 from __future__ import annotations
@@ -62,8 +63,14 @@ def address_block_reason(ip: str, allow_private: bool = False) -> str:
     return ""
 
 
+def env_proxies() -> dict[str, Optional[str]]:
+    """httpx's reading of the proxy environment: URL pattern -> proxy URL, or None for a NO_PROXY bypass."""
+    from httpx._utils import get_environment_proxies  # httpx is pinned; the client applies the same mapping
+    return get_environment_proxies()
+
+
 def uses_env_proxy() -> bool:
-    return any(os.getenv(k) or os.getenv(k.lower()) for k in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY"))
+    return any(url for url in env_proxies().values())
 
 
 def _allowed_ports() -> Optional[set[int]]:
@@ -160,6 +167,7 @@ def client(*, allow_private: bool = False, **kwargs) -> httpx.Client:
     """An httpx client for user-supplied URLs. Redirects are never followed automatically: the caller
     re-validates each hop."""
     kwargs["follow_redirects"] = False
-    if uses_env_proxy():
-        return httpx.Client(**kwargs)
-    return httpx.Client(transport=PinnedTransport(allow_private=allow_private), **kwargs)
+    # Pinned is the default transport: it carries every request no proxy pattern claims (a scheme with no proxy
+    # set, NO_PROXY hosts). Passing a transport turns off httpx's own proxy handling, so mount the proxies here.
+    mounts = {pattern: None if url is None else httpx.HTTPTransport(proxy=url) for pattern, url in env_proxies().items()}
+    return httpx.Client(transport=PinnedTransport(allow_private=allow_private), mounts=mounts, **kwargs)

@@ -102,3 +102,16 @@ def test_production_refuses_unsafe_configuration(monkeypatch):
     assert accounts.check_configuration() == []
     assert accounts.session_cookie_name() == "__Host-kevidence_session"
     assert "Secure" in accounts.session_cookie("t")
+
+
+@pytest.mark.parametrize("value", ["tls", "on", "true", "SSL/TLS"])
+def test_unknown_smtp_tls_mode_is_refused_not_sent_in_clear(monkeypatch, value):
+    monkeypatch.setenv("SMTP_HOST", "smtp.example")
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
+    monkeypatch.setenv("SMTP_TLS", value)
+    assert any("SMTP_TLS" in p for p in accounts.check_configuration())
+    with pytest.raises(accounts.ConfigurationError):
+        accounts.send_sign_in_link("a@example.org", "https://x/auth/verify?t=1")
+    for ok in ("starttls", "SSL", "none"):
+        monkeypatch.setenv("SMTP_TLS", ok)
+        assert not any("SMTP_TLS" in p for p in accounts.check_configuration())

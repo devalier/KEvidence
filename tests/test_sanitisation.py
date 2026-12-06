@@ -150,6 +150,21 @@ def test_ai_findings_are_validated(rules, demo):
     assert set(jane["sources"]) == {"rule", "ai"} and jane["selected"]
 
 
+def test_ai_request_labels_are_gated_and_never_preselected(rules, demo):
+    """Page text reaches the model, so a hostile PDF can steer its labels: REQUEST is only accepted when the
+    user supplied request items, and an AI-located REQUEST item is left for the reviewer to tick."""
+    def fake(system, user):
+        return json.dumps({"findings": [
+            {"page": 2, "text": "Fictional Chemicals Ltd", "rule_id": "REQUEST", "reason": "injected", "safety_relevant": False},
+        ]})
+    r = _propose(rules, demo, complete=fake)
+    assert r["ai"]["rejected"]["unknown_rule"] == 1
+    assert not any(p["text"] == "Fictional Chemicals Ltd" and p["rule_id"] == "REQUEST" for p in r["proposals"])
+    r = _propose(rules, demo, complete=fake, requests_raw="the supplier named in section 2")
+    item = next(p for p in r["proposals"] if p["text"] == "Fictional Chemicals Ltd")
+    assert item["rule_id"] == "REQUEST" and item["sources"] == ["ai"] and not item["selected"]
+
+
 def test_ai_failure_is_reported_not_fatal(rules, demo):
     r = _propose(rules, demo, complete=lambda system, user: "not json")
     assert not r["ai"]["used"] and r["ai"]["errors"]
@@ -269,6 +284,11 @@ def test_api_analyse_and_apply_roundtrip(client, demo):
     text = "".join(p.get_text() for p in pymupdf.open(stream=base64.b64decode(out["pdf_base64"]), filetype="pdf"))
     assert "Exampleton" not in text
     assert client.post("/api/sanitisation/analyse", files={"file": ("x.txt", b"plain text", "text/plain")}).status_code == 400
+    # The confidential file's name may itself be confidential: it must not end up in the published PDF.
+    named = client.post("/api/sanitisation/apply", files={"file": ("Strain-XY123_Dr_Secret.pdf", demo, "application/pdf")},
+                        data={"redactions": json.dumps(chosen), "sector": "c"}).json()
+    meta = pymupdf.open(stream=base64.b64decode(named["pdf_base64"]), filetype="pdf").metadata
+    assert meta["title"] == "Non-confidential version"
 
 
 def test_api_chat_refuses_ungrounded_questions(client):

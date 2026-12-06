@@ -22,7 +22,7 @@ import server
 @pytest.fixture(autouse=True)
 def direct_network(monkeypatch):
     """These tests are about direct connections: no outbound proxy from the environment."""
-    for name in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy"):
+    for name in ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "NO_PROXY", "https_proxy", "http_proxy", "all_proxy", "no_proxy"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -109,6 +109,21 @@ def test_connection_goes_to_the_checked_address_not_to_a_second_dns_answer(monke
     with netguard.client(timeout=5) as client:
         r = client.get(f"http://rebind.invalid:{local_server}/x")
     assert r.status_code == 200 and r.text == f"host=rebind.invalid:{local_server}" and lookups == ["rebind.invalid"]
+
+
+def test_https_only_proxy_leaves_plain_http_pinned(monkeypatch, local_server):
+    """With only HTTPS_PROXY set, httpx connects directly for http:// URLs: those must stay pinned and checked."""
+    monkeypatch.setenv("HTTPS_PROXY", "http://proxy.invalid:3128")
+    monkeypatch.setenv("NO_PROXY", "direct.example")
+    with netguard.client(timeout=5) as client:
+        assert isinstance(client._transport_for_url(httpx.URL("http://a.example/")), netguard.PinnedTransport)
+        assert isinstance(client._transport_for_url(httpx.URL("https://direct.example/")), netguard.PinnedTransport)
+        assert not isinstance(client._transport_for_url(httpx.URL("https://a.example/")), netguard.PinnedTransport)
+        with pytest.raises(httpx.ConnectError, match="Refused"):
+            client.get(f"http://127.0.0.1:{local_server}/x")
+    monkeypatch.setenv("ALL_PROXY", "http://proxy.invalid:3128")
+    with netguard.client(timeout=5) as client:
+        assert not isinstance(client._transport_for_url(httpx.URL("http://a.example/")), netguard.PinnedTransport)
 
 
 def test_pinned_client_refuses_internal_addresses_and_redirects(local_server):
@@ -346,3 +361,29 @@ def test_personal_data_scan_failure_is_not_reported_as_clean(monkeypatch):
 
 def test_sign_in_link_without_token_is_refused(anon_client):
     assert anon_client.get("/auth/verify").status_code == 400
+
+
+# --- Client IP behind a proxy ------------------------------------------------------------------
+
+def _request(peer, xff=""):
+    from starlette.requests import Request
+    headers = [(b"x-forwarded-for", xff.encode())] if xff else []
+    return Request({"type": "http", "method": "GET", "path": "/", "headers": headers, "client": (peer, 1234)})
+
+
+@pytest.mark.parametrize("value", ["", "0", "false", "no", "off", "False", "nonsense"])
+def test_x_forwarded_for_ignored_unless_trust_proxy_is_on(monkeypatch, value):
+    monkeypatch.setenv("TRUST_PROXY", value)
+    assert server._client_ip(_request("127.0.0.1", "203.0.113.9")) == "127.0.0.1"
+
+
+def test_x_forwarded_for_only_from_the_proxy(monkeypatch):
+    monkeypatch.setenv("TRUST_PROXY", "1")
+    monkeypatch.delenv("TRUSTED_PROXIES", raising=False)
+    assert server._client_ip(_request("127.0.0.1", "198.51.100.1, 203.0.113.9")) == "203.0.113.9"
+    assert server._client_ip(_request("172.18.0.2", "203.0.113.9")) == "203.0.113.9"  # container network
+    # A client reaching the app port directly cannot pick its own rate-limit bucket.
+    assert server._client_ip(_request("8.8.8.8", "203.0.113.9")) == "8.8.8.8"
+    monkeypatch.setenv("TRUSTED_PROXIES", "10.1.2.3")
+    assert server._client_ip(_request("127.0.0.1", "203.0.113.9")) == "127.0.0.1"
+    assert server._client_ip(_request("10.1.2.3", "203.0.113.9")) == "203.0.113.9"

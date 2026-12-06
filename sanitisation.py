@@ -516,7 +516,9 @@ def ai_propose(doc: pymupdf.Document, rules: dict[str, Any], sector: str, comple
                col: _Collector, applicant: str = "", applicant_address: str = "",
                request_items: Optional[list[dict[str, str]]] = None) -> dict[str, Any]:
     applicable = rules_for_sector(rules, sector)
-    allowed = {r["id"] for r in applicable} | {REQUEST_RULE}
+    # REQUEST findings only locate items the user supplied: with none, the model (or text in the PDF that steers
+    # it) has nothing to locate under that label.
+    allowed = {r["id"] for r in applicable} | ({REQUEST_RULE} if request_items else set())
     exceptions = [_compact(x) for x in [applicant, *re.split(r"[\n;]+", applicant_address or "")] if _compact(x)]
     system = AI_SYSTEM_PROMPT.format(rules=_ai_rules_block(applicable), testing=TESTING_RULE, personal=PERSONAL_RULE,
                                      applicant=f"{applicant or 'not given'}; {applicant_address or 'address not given'}")
@@ -574,7 +576,9 @@ def ai_propose(doc: pymupdf.Document, rules: dict[str, Any], sector: str, comple
                 continue
             safety = bool(f.get("safety_relevant"))
             confidence = f.get("confidence") if f.get("confidence") in ("high", "medium", "low") else "medium"
-            selected = (kind == "personal_data" and confidence != "low") or (kind == "request" and not safety)
+            # The page text in the prompt is untrusted, so the model's REQUEST labels are proposals the reviewer
+            # ticks, never pre-selected: only items the user supplied and that were found verbatim start selected.
+            selected = kind == "personal_data" and confidence != "low"
             flags = ["safety_relevant"] if safety else []
             reason = str(f.get("reason") or "")[:400] or "Proposed by the AI review."
             item = col.add(doc[pno - 1], text, rule_id, category="ai" if kind != "request" else "request", source="ai",

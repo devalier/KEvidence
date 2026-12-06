@@ -6,6 +6,7 @@ Use case #7 from the AOP Wiki analysis: "Regulatory Augmented Chatbot"
 
 import base64
 import csv
+import ipaddress
 import json
 import os
 import re
@@ -17,7 +18,6 @@ from typing import Any, Optional
 import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
 import accounts
@@ -41,22 +41,22 @@ DB_PATH = DATA_DIR / "kevidence.db"
 
 app = FastAPI(title="KEvidence — Risk Assessment Workbench", docs_url=None, redoc_url=None, openapi_url=None)
 
-# The UI is served from the same origin, so cross-origin access is off unless explicitly allowed.
-CORS_ORIGINS = [o.strip() for o in os.getenv("KEVIDENCE_CORS_ORIGINS", "").split(",") if o.strip()]
-if CORS_ORIGINS:
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=CORS_ORIGINS,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type", "Authorization"],
-    )
+# No CORS: the UI is same-origin, the session cookie is SameSite=Lax and cross-site writes are refused
+# (_same_origin), so a cross-origin frontend could never use the API. KEVIDENCE_CORS_ORIGINS is ignored.
 
 # Email sign-in (accounts.py) gates every route except the sign-in flow itself and the health check.
 accounts.init_db()
 _config_problems = accounts.check_configuration()
 if _config_problems:
-    raise accounts.ConfigurationError("KEvidence cannot start in production: " + "; ".join(_config_problems))
-for _warning in accounts.configuration_warnings():
+    raise accounts.ConfigurationError("KEvidence cannot start: " + "; ".join(_config_problems))
+TRUE_VALUES, FALSE_VALUES = ("1", "true", "yes", "on"), ("", "0", "false", "no", "off")
+_startup_warnings = accounts.configuration_warnings()
+if os.getenv("TRUST_PROXY", "").strip().lower() not in TRUE_VALUES + FALSE_VALUES:
+    _startup_warnings.append(f"TRUST_PROXY={os.getenv('TRUST_PROXY')!r} is not recognised and is treated as off; "
+                             "use 1 or 0")
+if os.getenv("KEVIDENCE_CORS_ORIGINS", "").strip():
+    _startup_warnings.append("KEVIDENCE_CORS_ORIGINS is no longer supported and is ignored: the API is same-origin only")
+for _warning in _startup_warnings:
     print(f"WARNING: {_warning}")
 if accounts.mail_transport() == "console":
     print("NOTE: no RESEND_API_KEY or SMTP_HOST set — sign-in links are printed to this console (development only).")
@@ -82,13 +82,41 @@ if accounts.secure_cookies():
     SECURITY_HEADERS["Strict-Transport-Security"] = "max-age=31536000"
 
 
+def _trust_proxy() -> bool:
+    return os.getenv("TRUST_PROXY", "").strip().lower() in TRUE_VALUES
+
+
+def _trusted_proxy_nets() -> list:
+    nets = []
+    for raw in os.getenv("TRUSTED_PROXIES", "").split(","):
+        try:
+            nets.append(ipaddress.ip_network(raw.strip(), strict=False))
+        except ValueError:
+            continue
+    return nets
+
+
+def _is_trusted_proxy(peer: str) -> bool:
+    """X-Forwarded-For is only believed when it comes from the proxy: by default a loopback or private
+    peer (same host, container network, LAN); TRUSTED_PROXIES (IPs/CIDRs) narrows or widens that."""
+    try:
+        addr = ipaddress.ip_address(peer.split("%", 1)[0])
+    except ValueError:
+        return False
+    nets = _trusted_proxy_nets()
+    if nets:
+        return any(addr in net for net in nets)
+    return addr.is_loopback or addr.is_private
+
+
 def _client_ip(request: Request) -> str:
+    peer = request.client.host if request.client else ""
     # Behind a reverse proxy set TRUST_PROXY=1: the last X-Forwarded-For hop is the one the proxy appended.
-    if os.getenv("TRUST_PROXY"):
+    if _trust_proxy() and _is_trusted_proxy(peer):
         hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
         if hops:
             return hops[-1][:64]
-    return request.client.host if request.client else ""
+    return peer
 
 
 def _same_origin(request: Request) -> bool:
@@ -3216,7 +3244,7 @@ def sanitisation_apply(
     name = re.sub(r"[^A-Za-z0-9._-]+", "_", (file.filename or "document.pdf").rsplit(".", 1)[0])[:80].strip("._") or "document"
     try:
         pdf, report = sanmod.apply(content, items, label_boxes=str(label_boxes).lower() in ("1", "true", "yes", "on"),
-                                   title=f"{name} — non-confidential version")
+                                   title="Non-confidential version")
     except sanmod.SanitisationError as exc:
         raise HTTPException(400, str(exc))
     sector_info = {"id": sector, **SANI_RULES["catalogue"]["sectors"][sector]}
