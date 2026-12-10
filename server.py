@@ -26,6 +26,7 @@ import characterisation as charmod
 import completeness as compmod
 import dossier_profile
 import docx_export
+import dossiers as dosmod
 import guidance_code as gcmod
 import limits
 import sanitisation as sanmod
@@ -47,6 +48,7 @@ app = FastAPI(title="KEvidence — Risk Assessment Workbench", docs_url=None, re
 
 # Email sign-in (accounts.py) gates every route except the sign-in flow itself and the health check.
 accounts.init_db()
+dosmod.init_db()
 _config_problems = accounts.check_configuration()
 if _config_problems:
     raise accounts.ConfigurationError("KEvidence cannot start: " + "; ".join(_config_problems))
@@ -139,7 +141,7 @@ def _body_limit(method: str, path: str) -> int:
     if method in ("GET", "HEAD", "OPTIONS", "DELETE"):
         return 64 * 1024
     slack = 2 * limits.MB  # multipart framing and the form fields
-    if "/api/completeness/" in path or path.endswith("/api/dossier/intake"):
+    if "/api/completeness/" in path or path.endswith("/api/dossier/intake") or re.search(r"/api/dossiers(/[^/]+/files)?$", path):
         return compmod.MAX_TOTAL_BYTES + slack
     if path.endswith("/api/characterisation/analyse"):
         return charmod.MAX_TOTAL_BYTES + slack
@@ -3408,6 +3410,7 @@ async def dossier_intake(
     enzyme_source: str = Form("auto"),
     meta: str = Form("{}"),
     steps: str = Form("all"),
+    overrides: str = Form("{}"),
 ):
     """Automatic entry path: read the dossier once, derive every form field it can answer (with file and page),
     then run the completeness check and, in a grounded domain, the characterisation with those fields.
@@ -3418,6 +3421,14 @@ async def dossier_intake(
     if steps not in ("all", "characterisation"):
         raise HTTPException(400, "steps must be 'all' or 'characterisation'.")
     user_meta = _char_meta(meta)
+    try:
+        raw_fixed = json.loads(overrides or "{}")
+    except json.JSONDecodeError:
+        raise HTTPException(400, "overrides must be JSON")
+    fixed = {k: str(v)[:300] for k, v in (raw_fixed if isinstance(raw_fixed, dict) else {}).items()
+             if k in ("applicant", "dossier_ref", "application_type", "substance", "pre_application_ids") and isinstance(v, str)}
+    if fixed.get("application_type") and fixed["application_type"] not in compmod.APPLICATION_TYPES:
+        raise HTTPException(400, "Unknown application type.")
     uploads = await _read_uploads(files)
 
     def run() -> dict:
@@ -3427,6 +3438,10 @@ async def dossier_intake(
             raise HTTPException(400, str(exc))
         profile = dossier_profile.derive(dfiles, CHAR_REGISTRY, domain)
         f = profile["fields"]
+        # Details typed into a saved dossier win over what pattern matching found in its files.
+        for key, value in fixed.items():
+            if key in f and value:
+                f[key] = {"value": value, "basis": "record", "source": None, "note": "From the saved dossier's details"}
         dom = f["domain"]["value"] or "other"
         app_type = f["application_type"]["value"] or "new"
         applicant = f["applicant"]["value"] or ""
@@ -3508,8 +3523,22 @@ def gc_evaluate(release_id: str, body: dict):
     rel = _gc_release(release_id)
     facts = _gc_facts(rel, body.get("facts"))
     result = gcmod.evaluate(rel, facts)
-    accounts.log("guidance_code.evaluated", {"release": release_id, "facts": len(facts), **result["counts"]})
+    if body.get("dossier_id"):
+        _gc_with_dossier(rel, result, facts, str(body["dossier_id"]), suggest=True)
+    accounts.log("guidance_code.evaluated", {"release": release_id, "facts": len(facts), "dossier": bool(body.get("dossier_id")),
+                                             **result["counts"]})
     return result
+
+
+def _gc_with_dossier(rel: dict, result: dict, facts: dict, dossier_id: str, suggest: bool = False) -> None:
+    uid = _uid()
+    try:
+        d = dosmod.get(uid, dossier_id)
+        gcmod.attach_dossier(rel, result, d, dosmod.section_index(uid, dossier_id))
+        if suggest:
+            result["dossier"]["suggested_facts"] = gcmod.suggest_facts(rel, dosmod.text_corpus(uid, dossier_id), facts)
+    except dosmod.NotFound:
+        raise HTTPException(404, "No such dossier.")
 
 
 @app.post("/api/guidance-code/releases/{release_id}/export")
@@ -3522,6 +3551,8 @@ def gc_export(release_id: str, body: dict):
     if fmt not in GC_EXPORT_FORMATS or scope not in ("full", "profile"):
         raise HTTPException(400, f"format must be one of {', '.join(GC_EXPORT_FORMATS)} and scope full or profile")
     evaluation = gcmod.evaluate(rel, _gc_facts(rel, body.get("facts"))) if scope == "profile" else None
+    if evaluation and body.get("dossier_id"):
+        _gc_with_dossier(rel, evaluation, evaluation["facts"], str(body["dossier_id"]))
     base = f"{rel['release']['id']}_{'requirement_set' if evaluation else 'guidance'}_NOT_EFSA"
     accounts.log("guidance_code.exported", {"release": release_id, "format": fmt, "scope": scope})
     if fmt == "json":
@@ -3538,6 +3569,172 @@ def gc_export(release_id: str, body: dict):
         subject="Exploratory guidance-as-code rendering, not produced or endorsed by EFSA")
     return Response(content=content, media_type=docx_export.DOCX_MEDIA_TYPE,
                     headers={"Content-Disposition": f'attachment; filename="{base}.docx"'})
+
+
+# ---------------------------------------------------------------------------
+# Dossiers: saved, IUCLID-style, editable; they feed every other module (see dossiers.py for the storage policy)
+# ---------------------------------------------------------------------------
+_bad_sections = {v for r in GUIDANCE_RELEASES.values() for v in r.get("data_sections", {}).values()} - set(dosmod.SECTIONS)
+if _bad_sections:
+    raise gcmod.ReleaseError(f"data_sections name unknown dossier sections: {sorted(_bad_sections)}")
+
+
+def _uid() -> int:
+    user = accounts.CURRENT_USER.get()
+    if not user:
+        raise HTTPException(401, "Sign in required.")
+    return user["id"]
+
+
+def _dos(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except dosmod.NotFound as exc:
+        raise HTTPException(404, str(exc))
+    except (dosmod.DossierError, compmod.CompletenessError) as exc:
+        raise HTTPException(400, str(exc))
+
+
+def _dos_meta(raw) -> dict:
+    meta = raw if isinstance(raw, dict) else {}
+    if meta.get("domain") and meta["domain"] not in DOMAIN_INFO:
+        raise HTTPException(400, f"Unknown domain '{str(meta['domain'])[:40]}'.")
+    if meta.get("application_type") and meta["application_type"] not in compmod.APPLICATION_TYPES:
+        raise HTTPException(400, "Unknown application type.")
+    return meta
+
+
+def _download(name: str, content: bytes, media_type: str) -> Response:
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", name)[:120].strip("._") or "download"
+    # Stored files are the user's own uploads: always a download, never rendered by the browser on this origin.
+    return Response(content=content, media_type=media_type,
+                    headers={"Content-Disposition": f'attachment; filename="{safe}"', "Content-Security-Policy": "sandbox"})
+
+
+@app.get("/api/dossiers")
+def dossiers_list():
+    return {"storage": dosmod.storage_info(), "sections": [dosmod.SECTIONS[n] for n, *_ in dosmod.TOC],
+            "leaf_sections": dosmod.LEAF_SECTIONS, "record_kinds": dosmod.RECORD_KINDS, "statuses": dosmod.STATUSES,
+            "application_types": compmod.APPLICATION_TYPES, "dossiers": dosmod.list_dossiers(_uid())}
+
+
+@app.post("/api/dossiers")
+async def dossiers_create(
+    name: str = Form(""),
+    classification: str = Form(""),
+    acknowledged: str = Form(""),
+    meta: str = Form("{}"),
+    files: list[UploadFile] = File(default=[]),
+):
+    """Create a dossier, optionally from files, a ZIP or an IUCLID .i6z. Refused when the server's storage policy does
+    not allow what the dossier declares it contains."""
+    uid = _uid()
+    try:
+        meta_obj = _dos_meta(json.loads(meta or "{}"))
+    except json.JSONDecodeError:
+        raise HTTPException(400, "meta must be JSON")
+    ack = acknowledged.strip().lower() in TRUE_VALUES
+    d = _dos(dosmod.create, uid, name, classification, ack, meta_obj)
+    added = {"files": [], "records": [], "notes": []}
+    if files:
+        uploads = await _read_uploads(files)
+        try:
+            added = await run_in_threadpool(_dos, dosmod.add_uploads, uid, d["id"], uploads)
+        except HTTPException:
+            dosmod.delete(uid, d["id"])
+            raise
+    accounts.log("dossier.created", {"dossier": d["id"], "classification": classification, "files": len(added["files"]),
+                                     "records": len(added["records"])})
+    return {"dossier": _dos(dosmod.get, uid, d["id"]), "added": added}
+
+
+@app.get("/api/dossiers/{dossier_id}")
+def dossiers_get(dossier_id: str):
+    return _dos(dosmod.get, _uid(), dossier_id)
+
+
+@app.patch("/api/dossiers/{dossier_id}")
+def dossiers_update(dossier_id: str, body: dict):
+    if "meta" in body:
+        body["meta"] = _dos_meta(body["meta"])
+    out = _dos(dosmod.update, _uid(), dossier_id, body)
+    accounts.log("dossier.updated", {"dossier": dossier_id[:40], "keys": sorted(k for k in body if k != "acknowledged")[:8]})
+    return out
+
+
+@app.delete("/api/dossiers/{dossier_id}")
+def dossiers_delete(dossier_id: str):
+    _dos(dosmod.delete, _uid(), dossier_id)
+    accounts.log("dossier.deleted", {"dossier": dossier_id[:40]})
+    return {"deleted": True}
+
+
+@app.post("/api/dossiers/{dossier_id}/files")
+async def dossiers_add_files(dossier_id: str, files: list[UploadFile] = File(...)):
+    uid = _uid()
+    _dos(dosmod.get, uid, dossier_id)
+    uploads = await _read_uploads(files)
+    added = await run_in_threadpool(_dos, dosmod.add_uploads, uid, dossier_id, uploads)
+    accounts.log("dossier.files_added", {"dossier": dossier_id[:40], "files": len(added["files"]), "records": len(added["records"])})
+    return {"dossier": _dos(dosmod.get, uid, dossier_id), "added": added}
+
+
+@app.get("/api/dossiers/{dossier_id}/files/{file_id}")
+def dossiers_file(dossier_id: str, file_id: str):
+    path, data = _dos(dosmod.file_content, _uid(), dossier_id, file_id)
+    return _download(Path(path).name, data, "application/octet-stream")
+
+
+@app.get("/api/dossiers/{dossier_id}/files/{file_id}/text")
+def dossiers_file_text(dossier_id: str, file_id: str):
+    return _dos(dosmod.file_pages, _uid(), dossier_id, file_id)
+
+
+@app.delete("/api/dossiers/{dossier_id}/files/{file_id}")
+def dossiers_file_delete(dossier_id: str, file_id: str):
+    _dos(dosmod.delete_file, _uid(), dossier_id, file_id)
+    return {"deleted": True}
+
+
+@app.get("/api/dossiers/{dossier_id}/records/{record_id}")
+def dossiers_record(dossier_id: str, record_id: str):
+    return _dos(dosmod.get_record, _uid(), dossier_id, record_id)
+
+
+@app.post("/api/dossiers/{dossier_id}/records")
+def dossiers_record_create(dossier_id: str, body: dict):
+    return _dos(dosmod.save_record, _uid(), dossier_id, None, body)
+
+
+@app.put("/api/dossiers/{dossier_id}/records/{record_id}")
+def dossiers_record_save(dossier_id: str, record_id: str, body: dict):
+    return _dos(dosmod.save_record, _uid(), dossier_id, record_id, body)
+
+
+@app.delete("/api/dossiers/{dossier_id}/records/{record_id}")
+def dossiers_record_delete(dossier_id: str, record_id: str):
+    _dos(dosmod.delete_record, _uid(), dossier_id, record_id)
+    return {"deleted": True}
+
+
+@app.get("/api/dossiers/{dossier_id}/export")
+def dossiers_export(dossier_id: str, format: str = "i6z"):
+    """i6z: IUCLID-style archive (not validated against the IUCLID format); json: records and file list;
+    zip: the files plus edited records as Markdown — what the other modules read."""
+    uid = _uid()
+    if format == "i6z":
+        name, data = _dos(dosmod.export_i6z, uid, dossier_id)
+        out = _download(f"{name}.i6z", data, "application/zip")
+    elif format == "json":
+        name, data = _dos(dosmod.export_json, uid, dossier_id)
+        out = _download(f"{name}.json", data, "application/json")
+    elif format == "zip":
+        name, data = _dos(dosmod.materialise_zip, uid, dossier_id)
+        out = _download(f"{name}.zip", data, "application/zip")
+    else:
+        raise HTTPException(400, "format must be i6z, json or zip")
+    accounts.log("dossier.exported", {"dossier": dossier_id[:40], "format": format})
+    return out
 
 
 @app.get("/api/qps")

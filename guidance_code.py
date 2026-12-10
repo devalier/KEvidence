@@ -20,6 +20,7 @@ unknown is reported as conditional, with the facts that would decide it, instead
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Optional
 
@@ -127,6 +128,17 @@ def validate_release(release: dict) -> None:
     for j in release["judgement_nodes"]:
         if j.get("section") not in sections:
             raise ReleaseError(f"judgement node {j['id']}: unknown section")
+    ds = release.get("data_sections", {})
+    if not isinstance(ds, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in ds.items()):
+        raise ReleaseError("data_sections maps data paths to dossier section numbers")
+    for f in release["facts"]:
+        for cue in f.get("dossier_cues", []):
+            try:
+                re.compile(cue["pattern"])
+            except (KeyError, re.error) as exc:
+                raise ReleaseError(f"fact {f['id']}: bad dossier cue ({exc})")
+            if clean_facts({"facts": [f]}, {f["id"]: cue.get("value")}).get(f["id"]) is None:
+                raise ReleaseError(f"fact {f['id']}: dossier cue value does not fit the fact")
 
 
 def _check_atoms(cond: Any, facts: dict[str, dict], where: str) -> None:
@@ -367,6 +379,59 @@ def public_release(release: dict) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Dossier: where each requirement's data would sit, and answers the dossier suggests
+# ---------------------------------------------------------------------------
+def data_section(release: dict, data_path: str) -> Optional[str]:
+    """Dossier section (IUCLID-style number) for a data element: the longest matching prefix in data_sections."""
+    best = None
+    for prefix, section in release.get("data_sections", {}).items():
+        if (data_path == prefix or data_path.startswith(prefix + ".")) and (best is None or len(prefix) > len(best[0])):
+            best = (prefix, section)
+    return best[1] if best else None
+
+
+def attach_dossier(release: dict, evaluation: dict, dossier: dict, index: dict[str, list[dict]]) -> dict:
+    """Add, to each requirement, the dossier sections its data belong to and the records found there. Says only
+    whether something is filed there, never whether it satisfies the requirement."""
+    for r in evaluation["requirements"]:
+        secs = []
+        for link in r.get("satisfied_by", []):
+            sec = data_section(release, link.get("data", ""))
+            if sec and sec not in secs:
+                secs.append(sec)
+        recs = [{**x, "section": s} for s in secs for x in index.get(s, [])]
+        r["dossier"] = {"sections": secs, "records": recs[:20],
+                        "located": any(x["has_content"] for x in recs) if secs else None}
+    located = [r for r in evaluation["requirements"] if r["status"] == "applies" and r["dossier"]["located"] is not None]
+    evaluation["dossier"] = {"id": dossier["id"], "name": dossier["name"], "classification": dossier["classification"],
+                             "applies_with_records": sum(1 for r in located if r["dossier"]["located"]),
+                             "applies_without_records": sum(1 for r in located if not r["dossier"]["located"])}
+    return evaluation
+
+
+def suggest_facts(release: dict, corpus: list[dict], facts: dict[str, Any]) -> list[dict]:
+    """Answers the dossier text points to, each with where it was found. Only positive cues: absence of a word is
+    not evidence. Facts already answered are not suggested. The user confirms; nothing is applied automatically."""
+    out = []
+    for f in release["facts"]:
+        if f["id"] in facts:
+            continue
+        for cue in f.get("dossier_cues", []):
+            rx = re.compile(cue["pattern"], re.I)
+            hit = next(((c, m) for c in corpus for m in [rx.search(c["text"])] if m), None)
+            if hit:
+                c, m = hit
+                a, b = max(0, m.start() - 80), min(len(c["text"]), m.end() + 80)
+                value = cue["value"]
+                out.append({"id": f["id"], "label": f["label"], "value": value,
+                            "value_label": _fact_value_label(f, value),
+                            "evidence": {"source": c["source"], "page": c["page"],
+                                         "snippet": " ".join(c["text"][a:b].split())}})
+                break
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Export
 # ---------------------------------------------------------------------------
 def _md_cell(text: Any) -> str:
@@ -410,6 +475,11 @@ def to_markdown(release: dict, evaluation: Optional[dict] = None) -> str:
         if not evaluation["facts"]:
             lines.append("| (no answers given) | |")
         lines += ["", f"Applies: **{c['applies']}** · Conditional: **{c['conditional']}** · Not applicable: **{c['not_applicable']}**", ""]
+        if evaluation.get("dossier"):
+            dz = evaluation["dossier"]
+            lines += [f"Checked against dossier **{_md_text(dz['name'])}**: {dz['applies_with_records']} applicable requirement(s) "
+                      f"with records in the matching section, {dz['applies_without_records']} without. A record being there says "
+                      "nothing about whether it meets the requirement.", ""]
         reqs = [r for r in evaluation["requirements"] if r["status"] != "not_applicable"]
         status_label = {"applies": "Applies", "conditional": "Conditional"}
     else:
@@ -455,6 +525,10 @@ def to_markdown(release: dict, evaluation: Optional[dict] = None) -> str:
                 lines.append(f"- Can activate: `{t}`")
             for d in r.get("depends_on", []):
                 lines.append(f"- Depends on: {_md_text(d)}")
+            dz = r.get("dossier")
+            if dz and dz["sections"]:
+                names = "; ".join(_md_text(x["name"]) for x in dz["records"]) or "nothing filed"
+                lines.append(f"- In the dossier (section {', '.join(dz['sections'])}): {names}")
             if r.get("waiver"):
                 lines.append(f"- Waiver possible, decided by expert judgement (`{r['waiver']['resolved_by']}`)")
             if r.get("ambiguity"):
