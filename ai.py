@@ -73,6 +73,11 @@ class AINotConfigured(AIError):
 # ---------------------------------------------------------------------------
 
 def _master_key() -> bytes:
+    return derive_key(b"kevidence.ai-credentials.v1")
+
+
+def derive_key(salt: bytes) -> bytes:
+    """A 256-bit key for one purpose (the salt), derived from the server secret."""
     raw = os.getenv("KEVIDENCE_SECRET_KEY")
     if not raw:
         if accounts.production():
@@ -87,7 +92,7 @@ def _master_key() -> bytes:
             except FileExistsError:
                 pass
         raw = path.read_text().strip()
-    return HKDF(algorithm=hashes.SHA256(), length=32, salt=b"kevidence.ai-credentials.v1", info=b"aes-256-gcm").derive(raw.encode())
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=salt, info=b"aes-256-gcm").derive(raw.encode())
 
 
 def encrypt_secret(plaintext: str, aad: str) -> str:

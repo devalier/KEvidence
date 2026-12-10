@@ -378,6 +378,51 @@
   @media (max-width: 900px) { .gc-export-grid { grid-template-columns: 1fr; } .gc-q { grid-template-columns: 1fr; } .gc-q select, .gc-q input { min-width: 0; max-width: none; } }
   @media (max-width: 1050px) { .gc-shell { grid-template-columns: 190px minmax(0, 1fr); } .module-tab small { display: none; } }
   @media (max-width: 720px) { body.module-guidance .gc-shell { display: block; } .gc-shell nav { display: flex; overflow-x: auto; gap: 8px; } .gc-shell nav .nav-group { display: none; } nav .gstep { min-width: 180px; } }
+  /* Dossiers module */
+  body.module-dossiers .app-shell { display: none; }
+  body.module-dossiers .domain-chip, body.module-dossiers .status-pill { display: none; }
+  .ds-shell { display: none; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 67px); }
+  body.module-dossiers .ds-shell { display: grid; }
+  .module-tab[data-module="dossiers"].active { color: var(--success); border-bottom-color: var(--success); }
+  .dossier-chip { border: 1px solid var(--surface3); background: var(--bg); color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+  .dossier-chip.none { color: var(--text2); border-style: dashed; }
+  .ds-caveat { border: 1px solid rgba(251,191,36,.55); background: rgba(251,191,36,.08); color: #fde68a; border-radius: var(--radius); padding: 12px 14px; font-size: 13.5px; line-height: 1.55; margin-bottom: 14px; }
+  .ds-caveat strong { color: #fef3c7; }
+  .ds-class { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .ds-class.demo { background: rgba(129,140,248,.18); color: #c7d2fe; } .ds-class.non_confidential { background: rgba(74,222,128,.14); color: var(--success); }
+  .ds-class.confidential { background: rgba(248,113,113,.18); color: #fecaca; }
+  .ds-table td, .ds-table th { font-size: 13px; vertical-align: middle; }
+  .ds-table tr.active-row td { background: rgba(74,222,128,.06); }
+  .ds-layout { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 1100px) { .ds-layout { grid-template-columns: 1fr; } }
+  .ds-tree { background: var(--bg); border: 1px solid var(--surface2); border-radius: var(--radius); padding: 8px; max-height: 78vh; overflow-y: auto; font-size: 13px; }
+  .ds-sec { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 6px; color: var(--text2); }
+  .ds-sec.top { color: var(--text); font-weight: 800; margin-top: 6px; }
+  .ds-sec .no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; min-width: 30px; color: var(--accent); }
+  .ds-sec .ttl { flex: 1; }
+  .ds-sec .cnt { font-size: 11px; background: var(--surface2); border-radius: 999px; padding: 0 7px; color: var(--text); }
+  .ds-sec .cnt.zero { background: transparent; color: var(--surface3); }
+  .ds-sec button.add { background: transparent; border: none; color: var(--text2); cursor: pointer; font-weight: 800; padding: 0 4px; }
+  .ds-sec button.add:hover { color: var(--accent); }
+  .ds-sec.ext .no { color: var(--warning); }
+  .ds-rec { display: block; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 6px; padding: 4px 6px 4px 42px; cursor: pointer; font-size: 12.5px; position: relative; }
+  .ds-rec::before { content: attr(data-icon); position: absolute; left: 24px; color: var(--text2); }
+  .ds-rec:hover { background: var(--surface); }
+  .ds-rec.on { border-color: var(--accent); background: rgba(56,189,248,.08); }
+  .ds-rec .edited { color: var(--warning); font-size: 10px; margin-left: 4px; }
+  .ds-editor textarea.ds-text { min-height: 360px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.5; }
+  .ds-dirty { color: var(--warning); font-size: 12px; font-weight: 700; }
+  pre.ds-pages { white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--surface2); border-radius: var(--radius); padding: 12px; font-size: 12px; max-height: 60vh; overflow: auto; }
+  .ds-use { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 900px) { .ds-use { grid-template-columns: 1fr; } }
+  .gc-dossier-card { border: 1px solid rgba(74,222,128,.45); background: rgba(74,222,128,.05); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; }
+  .gc-sugg { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; border-top: 1px solid var(--surface2); padding: 7px 0; font-size: 13px; }
+  .gc-sugg .ev { color: var(--text2); font-size: 12px; }
+  .gc-req .in-dossier { font-size: 12.5px; margin-top: 6px; }
+  .gc-req .in-dossier.yes { color: var(--success); } .gc-req .in-dossier.no { color: var(--warning); }
+  @media (max-width: 1050px) { .ds-shell { grid-template-columns: 190px minmax(0, 1fr); } }
+  @media (max-width: 720px) { body.module-dossiers .ds-shell { display: block; } .ds-shell nav { display: flex; overflow-x: auto; gap: 8px; } .ds-shell nav .nav-group { display: none; } }
+  .ds-tab { display: none; } .ds-tab.active { display: block; }
 </style>
 </head>
 <body>
@@ -390,11 +435,13 @@
     </div>
   </div>
   <span class="gc-pill" title="The applicant guidance module is a personal exploration, not EFSA's guidance">NOT EFSA GUIDANCE · exploration</span>
+  <button class="dossier-chip none" id="dossierChip" title="Open Dossiers">No dossier — choose one</button>
   <button class="domain-chip" id="domainChip" data-jump="problem" title="Change the domain in Mandate &amp; question">Domain: …</button>
   <div class="status-pill">Prototype • supports risk assessment, not risk-management decisions</div>
   <div class="account"><span id="accountEmail"></span><form method="post" id="logoutForm"><button class="ghost" type="submit">Sign out</button></form></div>
 </header>
 <div class="module-bar" role="navigation" aria-label="Modules">
+  <button class="module-tab" data-module="dossiers" aria-pressed="false">Dossiers <small>upload, organise, edit</small></button>
   <button class="module-tab active" data-module="assess" aria-pressed="true">Risk assessment <small>workbench for assessors</small></button>
   <button class="module-tab" data-module="guidance" aria-pressed="false">Guidance for applicants <small>exploration · not EFSA</small></button>
 </div>
@@ -431,6 +478,8 @@
         <div class="path-grid">
           <div class="path-card">
             <h3 style="margin-top:0">From a dossier <span class="badge grounded">automatic</span></h3>
+            <div id="intakeSaved" style="margin-bottom:12px"></div>
+            <p class="muted" style="font-size:12px;margin:0 0 6px"><strong>Or one time, not saved:</strong></p>
             <div><label for="intakeFiles">Files, or a ZIP of the dossier</label><input id="intakeFiles" type="file" multiple accept=".zip,.pdf,.docx,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.json,.html,.htm"></div>
             <div style="margin-top:8px"><label for="intakeFolder">…or the dossier folder (keeps its structure)</label><input id="intakeFolder" type="file" webkitdirectory directory multiple></div>
             <div id="intakeFileInfo" class="muted" style="margin-top:6px"></div>
@@ -860,6 +909,120 @@
   </aside>
 </div>
 
+<div class="ds-shell" id="dsShell">
+  <nav aria-label="Dossiers">
+    <div class="nav-group">Dossiers</div>
+    <button class="gstep active" data-dtab="ds-list"><span class="num blank">▤</span><span class="lbl">My dossiers<small>Create, upload, choose</small></span></button>
+    <div class="nav-group" id="dsNavOpenLabel">Open dossier</div>
+    <button class="gstep" data-dtab="ds-overview" data-needs-dossier><span class="num blank">◆</span><span class="lbl">Overview<small id="dsNavName">None open</small></span></button>
+    <button class="gstep" data-dtab="ds-structure" data-needs-dossier><span class="num blank">☰</span><span class="lbl">Structure &amp; editing<small>IUCLID-style sections and records</small></span></button>
+    <button class="gstep" data-dtab="ds-files" data-needs-dossier><span class="num blank">▢</span><span class="lbl">Files<small>Uploads and their text</small></span></button>
+    <button class="gstep" data-dtab="ds-export" data-needs-dossier><span class="num blank">⇩</span><span class="lbl">Export<small>.i6z, JSON, ZIP</small></span></button>
+    <div class="nav-sep"></div>
+    <button class="gstep" data-dtab="ds-storage"><span class="num blank">!</span><span class="lbl">Storage &amp; confidentiality<small>Read before uploading</small></span></button>
+  </nav>
+  <main>
+    <div class="ds-caveat" role="note"><strong>Confidential data:</strong> <span id="dsCaveatText">A saved dossier stays on this KEvidence server until you delete it. Put confidential business information or personal data here only if you are certain this server is approved for it.</span> <span id="dsPolicyNote"></span></div>
+
+    <section id="ds-list" class="ds-tab active">
+      <div class="panel">
+        <h2>My dossiers</h2>
+        <p class="help">Everything in KEvidence starts from a dossier — draft or final. Upload it once, see it organised like IUCLID, edit its records, and use it in <strong>Risk assessment</strong> (intake, characterisation, publication) and in <strong>Guidance for applicants</strong> (what applies, what is in the dossier). The <em>active</em> dossier, shown in the header, is the one the other modules use.</p>
+        <div id="dsListBody" class="muted">Loading…</div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">New dossier</h3>
+        <div class="grid">
+          <div><label for="dsNewName">Name</label><input id="dsNewName" placeholder="e.g. Fungal biomass protein — draft 2"></div>
+          <div><label for="dsNewDomain">Domain</label><select id="dsNewDomain"><option value="">Detect from the files</option></select></div>
+        </div>
+        <h3>What does it contain?</h3>
+        <div id="dsNewClass" class="check-row" style="flex-direction:column;align-items:flex-start"></div>
+        <label class="check-row" style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--text);font-size:13px;display:flex;gap:8px;align-items:flex-start;margin-top:4px"><input type="checkbox" id="dsNewAck" style="width:auto;margin-top:2px"> <span>I confirm I am allowed to store this material on this server, and I have read <a href="#" data-djump="ds-storage" style="color:var(--accent)">Storage &amp; confidentiality</a>.</span></label>
+        <div class="grid" style="margin-top:10px">
+          <div><label for="dsNewFiles">Files, a ZIP of the dossier, or an IUCLID .i6z (optional)</label><input id="dsNewFiles" type="file" multiple accept=".zip,.i6z,.pdf,.docx,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.json,.html,.htm"></div>
+          <div><label for="dsNewFolder">…or the dossier folder</label><input id="dsNewFolder" type="file" webkitdirectory directory multiple></div>
+        </div>
+        <div class="actions"><button class="primary" id="dsCreateBtn">Create dossier</button><button class="secondary" id="dsDemoBtn">Create the fictional demo dossier</button><span class="muted" id="dsCreateHint" style="align-self:center"></span></div>
+        <p class="muted" style="font-size:12px">An empty dossier is fine: write its records section by section in <em>Structure &amp; editing</em>. Uploaded files are filed under the section they most likely belong to (test guideline numbers, keywords, EFSA file names); move any record to another section.</p>
+      </div>
+    </section>
+
+    <section id="ds-overview" class="ds-tab">
+      <div class="panel">
+        <h2 id="dsOvTitle">Dossier</h2>
+        <div id="dsOvStats" class="muted"></div>
+        <h3>Use this dossier</h3>
+        <div class="ds-use">
+          <div class="path-card"><h3 style="margin-top:0">Risk assessment</h3><p class="muted">Runs intake on the dossier — completeness, study notifications, personal data, characterisation in grounded domains — and fills mandate &amp; question, exposure and publication from it. Edited records are read along with the files.</p><div class="actions"><button class="primary" id="dsUseAssess">Assess this dossier →</button></div></div>
+          <div class="path-card"><h3 style="margin-top:0">Guidance for applicants</h3><p class="muted">Suggests answers to the product profile from the dossier text, and shows for each requirement what is filed in the matching section. Exploration — not EFSA's guidance.</p><div class="actions"><button class="primary" id="dsUseGuidance">Check against the guidance →</button></div></div>
+        </div>
+        <h3>Details</h3>
+        <p class="help" style="margin-bottom:8px">What you enter here wins over what KEvidence finds in the files.</p>
+        <div class="grid">
+          <div><label for="dsName">Name</label><input id="dsName"></div>
+          <div><label for="dsStatus">Status</label><select id="dsStatus"></select></div>
+          <div><label for="dsDomain">Domain</label><select id="dsDomain"><option value="">Detect from the files</option></select></div>
+          <div><label for="dsAppType">Application type</label><select id="dsAppType"><option value="">Detect from the files</option></select></div>
+          <div><label for="dsApplicant">Applicant</label><input id="dsApplicant"></div>
+          <div><label for="dsSubstance">Substance / product</label><input id="dsSubstance"></div>
+          <div><label for="dsRef">Dossier reference</label><input id="dsRef"></div>
+          <div><label for="dsProgramme">Regulatory programme</label><input id="dsProgramme" placeholder="e.g. Regulation (EU) 2015/2283 — novel food"></div>
+          <div><label for="dsStudies">Study IDs notified to EFSA</label><textarea id="dsStudies" style="min-height:48px" placeholder="Compared with the dossier by the completeness check (Art. 22(3))"></textarea></div>
+          <div><label for="dsDesc">Description</label><textarea id="dsDesc" style="min-height:48px"></textarea></div>
+        </div>
+        <div class="actions"><button class="primary" id="dsSaveMeta">Save details</button><span class="muted" id="dsMetaHint" style="align-self:center"></span></div>
+        <h3>Contents classification</h3>
+        <div id="dsOvClass" class="muted"></div>
+        <h3>Delete</h3>
+        <p class="muted">Deletes the dossier, its files and records from this server. There is no undo.</p>
+        <div class="actions"><button class="ghost" id="dsDeleteBtn" style="border-color:rgba(248,113,113,.6);color:#fecaca">Delete this dossier</button></div>
+      </div>
+    </section>
+
+    <section id="ds-structure" class="ds-tab">
+      <div class="panel">
+        <h2>Structure &amp; editing</h2>
+        <p class="help">Organised like the IUCLID table of contents. Sections in <span style="color:var(--warning)">amber</span> (F.1–F.3, 0, U) are KEvidence additions for food dossiers and administrative files, not IUCLID sections. Records from uploads start with the file's extracted text; edit it freely — once edited, a record is read by the other modules as its own document. <span style="color:var(--warning)">●</span> marks edited records.</p>
+        <div class="ds-layout">
+          <div class="ds-tree" id="dsTree"></div>
+          <div class="ds-editor" id="dsEditor"><p class="muted">Choose a record, or + to add one to a section.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ds-files" class="ds-tab">
+      <div class="panel">
+        <h2>Files</h2>
+        <p class="help">The files as uploaded (kept encrypted), what each was recognised as and where it was filed. Downloading returns the original bytes.</p>
+        <div class="grid"><div><label for="dsAddFiles">Add files, a ZIP or an .i6z</label><input id="dsAddFiles" type="file" multiple accept=".zip,.i6z,.pdf,.docx,.xlsx,.xlsm,.csv,.tsv,.txt,.md,.json,.html,.htm"></div>
+          <div style="align-self:end"><button class="secondary" id="dsAddFilesBtn">Add to the dossier</button> <span class="muted" id="dsAddHint"></span></div></div>
+        <div id="dsFilesBody" style="margin-top:12px"></div>
+        <div id="dsFileText"></div>
+      </div>
+    </section>
+
+    <section id="ds-export" class="ds-tab">
+      <div class="panel">
+        <h2>Export</h2>
+        <div class="gc-export-grid">
+          <div class="path-card"><h3 style="margin-top:0">IUCLID-style (.i6z)</h3><p class="muted">IUCLID's container layout: manifest.xml, one .i6d document per record, attachments. <strong>Not validated against the IUCLID format schemas</strong>: record content uses a KEvidence namespace, so IUCLID may not import it as-is. KEvidence re-imports it losslessly.</p><div class="actions"><button class="primary" data-dexport="i6z">Download .i6z</button></div></div>
+          <div class="path-card"><h3 style="margin-top:0">ZIP of files</h3><p class="muted">The original files under their paths, plus each edited or written record as Markdown in <code>KEvidence_records/</code>. This is exactly what the other modules read.</p><div class="actions"><button class="secondary" data-dexport="zip">Download ZIP</button></div></div>
+          <div class="path-card"><h3 style="margin-top:0">JSON</h3><p class="muted">Details, records (with text and fields) and the file list, for tools.</p><div class="actions"><button class="secondary" data-dexport="json">Download JSON</button></div></div>
+        </div>
+        <p class="muted" id="dsExportHint" style="margin-top:10px"></p>
+      </div>
+    </section>
+
+    <section id="ds-storage" class="ds-tab">
+      <div class="panel">
+        <h2>Storage &amp; confidentiality</h2>
+        <div id="dsStorageBody" class="muted">Loading…</div>
+      </div>
+    </section>
+  </main>
+</div>
+
 <div class="gc-shell" id="gcShell">
   <nav aria-label="Guidance for applicants">
     <div class="nav-group">Guidance as code</div>
@@ -901,6 +1064,7 @@
     <section id="gc-profile" class="gc-tab">
       <div class="gc-summary" id="gcSummary"></div>
       <div class="panel">
+        <div id="gcDossierCard"></div>
         <h2>1 · Product profile</h2>
         <p class="help">Answer what you know. Leave the rest <em>not answered</em>: requirements that depend on it stay conditional instead of being guessed. Questions that do not apply to your answers so far are hidden. Nothing is stored on the server; the profile stays in this browser tab.</p>
         <div id="gcProfileQs"></div>
@@ -916,6 +1080,7 @@
     <section id="gc-set" class="gc-tab">
       <div class="gc-summary" id="gcSetSummary"></div>
       <div class="panel">
+        <div id="gcDossierCard2"></div>
         <h2>2 · Requirement set</h2>
         <p class="help">Generated from the release for the profile you gave. Each requirement shows its identifier, the section of the guidance it comes from, its modality (<span class="mod must">MUST</span> <span class="mod should">SHOULD</span> <span class="mod may">MAY</span>), why it applies and what satisfies it. Ambiguities found while encoding the prose are flagged in yellow.</p>
         <div class="gc-filters" id="gcSetFilters"></div>
@@ -1068,7 +1233,8 @@ function showTab(tabId) {
 function fieldValue(id) { return $(id)?.value?.trim() || ''; }
 function updateContext() {
   const bits = [state.context.product_domain, state.context.assessment_type, state.context.output_purpose].filter(Boolean);
-  $('assistantContext').innerHTML = `Context: <strong>${escapeHtml(state.chemical || 'no substance')}</strong>${state.selectedAop ? ` • AOP ${state.selectedAop.id}` : ''}${bits.length ? ` • ${bits.map(escapeHtml).join(' • ')}` : ''}`;
+  const dossierName = typeof ds !== 'undefined' ? ds.list.find(d => d.id === ds.activeId)?.name : '';
+  $('assistantContext').innerHTML = `${dossierName ? `Dossier: <strong>${escapeHtml(dossierName)}</strong> • ` : ''}Context: <strong>${escapeHtml(state.chemical || 'no substance')}</strong>${state.selectedAop ? ` • AOP ${state.selectedAop.id}` : ''}${bits.length ? ` • ${bits.map(escapeHtml).join(' • ')}` : ''}`;
 }
 function captureProblem() {
   state.chemical = fieldValue('chemicalInput');
@@ -2178,7 +2344,7 @@ const INTAKE_LABELS = { domain: 'Domain', application_type: 'Type of application
   intended_use: 'Intended use', matrix: 'Matrix / product', population: 'Population / species', route: 'Exposure route',
   legal_context: 'Legal context', decision_context: 'Decision context', regulatory_question: 'Regulatory question', output_purpose: 'Output purpose',
   notified_study_ids: 'Notified study IDs', endpoint_domain: 'Endpoint of concern', duration: 'Exposure duration' };
-const BASIS = { found: ['grounded', 'from the dossier'], inferred: ['grounded', 'inferred'], default: ['workflow', 'default — check'], chosen: ['', 'chosen by you'] };
+const BASIS = { record: ['grounded', 'from the saved dossier'], found: ['grounded', 'from the dossier'], inferred: ['grounded', 'inferred'], default: ['workflow', 'default — check'], chosen: ['', 'chosen by you'] };
 function intakeSource(f) {
   if (!f?.source) return f?.basis === 'default' ? 'Default' : '';
   const s = f.source;
@@ -2228,13 +2394,15 @@ function intakeFormData(uploads, extra) {
   Object.entries(extra).forEach(([k, v]) => fd.append(k, v));
   return fd;
 }
-async function runIntake(domainOverride = '') {
-  const uploads = domainOverride ? state.dossier.uploads : intakeUploadsPicked();
+async function runIntake(domainOverride = '', uploadsOverride = null, overrides = null) {
+  const uploads = uploadsOverride || (domainOverride ? state.dossier.uploads : intakeUploadsPicked());
+  if (overrides) state.intakeOverrides = overrides;
+  else if (!domainOverride) state.intakeOverrides = null;
   if (!uploads.length) return;
   $('intakeRunBtn').disabled = true; $('intakeHint').textContent = 'Reading the dossier, checking completeness, characterising…';
   try {
     const res = await fetch(`${API_BASE}/dossier/intake`, { method: 'POST', body: intakeFormData(uploads, {
-      domain: domainOverride, notified_study_ids: $('intakeStudies').value, enzyme_source: 'auto' }) });
+      domain: domainOverride, notified_study_ids: $('intakeStudies').value, enzyme_source: 'auto', overrides: JSON.stringify(state.intakeOverrides || {}) }) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
     state.dossier = { uploads, result: data, domainOverride };
@@ -2306,7 +2474,7 @@ $('compFiles').addEventListener('change', updateCompRunState);
 $('compFolder').addEventListener('change', updateCompRunState);
 $('compRunBtn').addEventListener('click', runCompleteness);
 loadCompletenessRules();
-loadDomains().then(() => { if (state.domainInfo?.[state.domain]?.grounded) loadCharacterisationGuidance(); loadSanitisationRules(); });
+loadDomains().then(() => { if (state.domainInfo?.[state.domain]?.grounded) loadCharacterisationGuidance(); loadSanitisationRules(); if (ds?.info) { dsRenderList(); if (ds.dossier) dsRenderOpen(); } });
 updateContext();
 // ---------------------------------------------------------------------------
 // Guidance for applicants — "guidance as code" (exploratory module, NOT EFSA's guidance)
@@ -2323,26 +2491,31 @@ try { gc.facts = JSON.parse(sessionStorage.getItem(GC_FACTS_KEY) || '{}') || {};
 
 function gcAcknowledged() { try { return localStorage.getItem(GC_ACK_KEY) === '1'; } catch (e) { return false; } }
 function gcSaveFacts() { try { sessionStorage.setItem(GC_FACTS_KEY, JSON.stringify(gc.facts)); } catch (e) {} }
-function gcSetHash() {
-  const url = window.location.pathname + window.location.search + (document.body.classList.contains('module-guidance') ? `#guidance/${gc.tab}` : '');
-  history.replaceState(null, '', url);
+function moduleSetHash() {
+  const b = document.body.classList;
+  const hash = b.contains('module-guidance') ? `#guidance/${gc.tab}` : b.contains('module-dossiers') ? `#dossiers/${ds.tab}` : '#assess';
+  history.replaceState(null, '', window.location.pathname + window.location.search + hash);
 }
+function gcSetHash() { moduleSetHash(); }
 function setModule(mod, tab) {
-  const guidance = mod === 'guidance';
-  document.body.classList.toggle('module-guidance', guidance);
+  if (!['assess', 'guidance', 'dossiers'].includes(mod)) mod = 'dossiers';
+  document.body.classList.toggle('module-guidance', mod === 'guidance');
+  document.body.classList.toggle('module-dossiers', mod === 'dossiers');
   document.querySelectorAll('.module-tab').forEach(b => { const on = b.dataset.module === mod; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
-  if (guidance) {
+  if (mod === 'guidance') {
     if (!gcAcknowledged()) { $('gcGate').hidden = false; $('gcGateOk').focus(); }
     showGTab(tab || gc.tab);
     gcEnsureLoaded();
+  } else if (mod === 'dossiers') {
+    if (tab) dsShowTab(tab);
   }
-  gcSetHash();
+  moduleSetHash();
   window.scrollTo(0, 0);
 }
 function showGTab(tabId) {
   if (!$(tabId)) tabId = 'gc-start';
   gc.tab = tabId;
-  document.querySelectorAll('.gstep').forEach(s => s.classList.toggle('active', s.dataset.gtab === tabId));
+  document.querySelectorAll('.gstep[data-gtab]').forEach(s => s.classList.toggle('active', s.dataset.gtab === tabId));
   document.querySelectorAll('.gc-tab').forEach(t => t.classList.toggle('active', t.id === tabId));
   if (tabId === 'gc-export') gcExportPreview();
   gcSetHash();
@@ -2355,7 +2528,7 @@ async function gcEnsureLoaded() {
       if (!meta) throw new Error('No release bundled');
       gc.rid = meta.id;
       gc.release = await (await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}`)).json();
-      gc.blank = await gcPostEvaluate({});
+      gc.blank = await gcPostEvaluate({}, false);
       const known = new Set(gc.release.facts.map(f => f.id));
       Object.keys(gc.facts).forEach(k => { if (!known.has(k)) delete gc.facts[k]; });
       gcRenderStatic();
@@ -2368,9 +2541,9 @@ async function gcEnsureLoaded() {
   }
   return gc.loading;
 }
-async function gcPostEvaluate(facts) {
+async function gcPostEvaluate(facts, withDossier = true) {
   const res = await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}/evaluate`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ facts }) });
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ facts, dossier_id: withDossier ? (ds.activeId || undefined) : undefined }) });
   const data = await res.json();
   if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
   return data;
@@ -2446,6 +2619,25 @@ async function gcEvaluate() {
     $('gcSetList').innerHTML = `<span class="sani-check-ko">${escapeHtml(err.message || err)}</span>`;
   }
 }
+function gcRenderDossierCard() {
+  const ev = gc.evaluation, dz = ev?.dossier;
+  const name = ds.list.find(d => d.id === ds.activeId)?.name;
+  let html;
+  if (!ds.activeId || !name) {
+    html = `<div class="gc-dossier-card" style="border-color:var(--surface3);background:transparent"><strong>No dossier.</strong> <span class="muted">Choose or create one in <a href="#" data-module-jump="dossiers" style="color:var(--accent)">Dossiers</a>: its text suggests answers below, and each requirement shows what is filed in the matching section.</span></div>`;
+  } else if (!dz) {
+    html = `<div class="gc-dossier-card"><strong>Dossier: ${escapeHtml(name)}</strong> <span class="muted">— reading…</span></div>`;
+  } else {
+    const sugg = dz.suggested_facts || [];
+    html = `<div class="gc-dossier-card"><strong>Dossier: ${escapeHtml(dz.name)}</strong> ${dsClassBadge(dz.classification)}
+      <div class="muted" style="margin-top:4px">${dz.applies_with_records} applicable requirement(s) have records in the matching section; ${dz.applies_without_records} have none. Having a record there says nothing about whether it meets the requirement.</div>
+      ${sugg.length ? `<div style="margin-top:8px"><strong style="font-size:13px">The dossier suggests ${sugg.length} answer(s)</strong> <button class="secondary" data-gsugg-all="1" style="padding:4px 10px;font-size:12px">Apply all</button>
+        ${sugg.map((x, i) => `<div class="gc-sugg"><div>${escapeHtml(x.label)}: <strong>${escapeHtml(x.value_label)}</strong><div class="ev">${escapeHtml(x.evidence.source)}${x.evidence.page ? ` p.${x.evidence.page}` : ''} — “…${escapeHtml(x.evidence.snippet)}…”</div></div><button class="ghost" data-gsugg="${i}" style="padding:4px 10px;font-size:12px">Apply</button></div>`).join('')}</div>`
+        : '<div class="muted" style="margin-top:6px;font-size:12px">No further answers suggested by the dossier text (only positive cues are used; absence of a word is not evidence).</div>'}
+      <div class="actions" style="margin-top:8px"><button class="ghost" data-module-jump="dossiers" style="padding:5px 10px;font-size:12px">Open the dossier</button></div></div>`;
+  }
+  ['gcDossierCard', 'gcDossierCard2'].forEach(id => { if ($(id)) $(id).innerHTML = html; });
+}
 function gcSummaryHtml(ev) {
   const c = ev.counts;
   const answered = Object.keys(ev.facts).length;
@@ -2478,6 +2670,7 @@ function gcReqCard(r, showStatus) {
     <div class="why">${escapeHtml(r.reason)}</div>${pending}
     ${bits.length ? `<ul>${bits.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
     ${r.ambiguity ? `<div class="amb">⚠ Ambiguity found while encoding: ${escapeHtml(r.ambiguity)}</div>` : ''}
+    ${showStatus && r.dossier?.sections?.length ? `<div class="in-dossier ${r.dossier.located ? 'yes' : 'no'}">${r.dossier.located ? '▣ In the dossier' : '▢ Nothing filed in the dossier'} — section ${r.dossier.sections.map(escapeHtml).join(', ')}${r.dossier.records.length ? `: ${r.dossier.records.slice(0, 4).map(x => escapeHtml(x.name)).join('; ')}${r.dossier.records.length > 4 ? ' …' : ''}` : ''}</div>` : ''}
   </div>`;
 }
 function gcGrouped(reqs, showStatus) {
@@ -2495,6 +2688,7 @@ function gcRenderSet() {
   $('gcSummary').innerHTML = summary;
   $('gcSetSummary').innerHTML = summary;
   $('gcNavSetSub').textContent = `${ev.counts.applies} apply · ${ev.counts.conditional} conditional`;
+  gcRenderDossierCard();
   const filters = [['live', 'Applies + conditional'], ['applies', 'Applies'], ['conditional', 'Conditional'], ['not_applicable', 'Not applicable'], ['all', 'All']];
   $('gcSetFilters').innerHTML = filters.map(([k, l]) => `<button type="button" data-gfilter="${k}" class="${gc.filter === k ? 'on' : ''}">${l}</button>`).join('');
   const reqs = ev.requirements.filter(r => gc.filter === 'all' || (gc.filter === 'live' ? r.status !== 'not_applicable' : r.status === gc.filter));
@@ -2554,7 +2748,7 @@ function gcRenderStatic() {
 function gcScope() { return document.querySelector('input[name="gcScope"]:checked')?.value || 'profile'; }
 async function gcExportFetch(format) {
   const res = await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}/export`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format, scope: gcScope(), facts: gc.facts }) });
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format, scope: gcScope(), facts: gc.facts, dossier_id: ds.activeId || undefined }) });
   if (!res.ok) { let msg = `HTTP ${res.status}`; try { msg = (await res.json()).detail || msg; } catch (e) {} throw new Error(msg); }
   const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `guidance_NOT_EFSA.${format}`;
   return { blob: await res.blob(), name };
@@ -2580,12 +2774,19 @@ async function gcExportPreview() {
 }
 
 document.querySelectorAll('.module-tab').forEach(b => b.addEventListener('click', () => setModule(b.dataset.module)));
-document.querySelectorAll('.gstep').forEach(b => b.addEventListener('click', () => showGTab(b.dataset.gtab)));
+document.querySelectorAll('.gstep[data-gtab]').forEach(b => b.addEventListener('click', () => showGTab(b.dataset.gtab)));
 $('gcShell').addEventListener('click', e => {
   const jump = e.target.closest('[data-gjump]');
   if (jump) { showGTab(jump.dataset.gjump); window.scrollTo(0, 0); return; }
   const seg = e.target.closest('.seg button[data-fact]');
   if (seg) { gcSetFact(seg.dataset.fact, seg.dataset.v === '' ? '' : seg.dataset.v === 'true'); return; }
+  const sg = e.target.closest('[data-gsugg],[data-gsugg-all]');
+  if (sg) {
+    const list = gc.evaluation?.dossier?.suggested_facts || [];
+    (sg.dataset.gsuggAll ? list : [list[Number(sg.dataset.gsugg)]]).filter(Boolean).forEach(x => { gc.facts[x.id] = x.value; });
+    gcPruneHidden(); gcSaveFacts(); gcRenderQuestions(); gcEvaluate();
+    return;
+  }
   const filt = e.target.closest('[data-gfilter]');
   if (filt) { gc.filter = filt.dataset.gfilter; gcRenderSet(); return; }
   const fact = e.target.closest('[data-gfact]');
@@ -2619,9 +2820,378 @@ $('gcDownloadRelease').addEventListener('click', async () => {
 });
 $('gcGateOk').addEventListener('click', () => { try { localStorage.setItem(GC_ACK_KEY, '1'); } catch (e) {} $('gcGate').hidden = true; });
 $('gcGateBack').addEventListener('click', () => { $('gcGate').hidden = true; setModule('assess'); });
-(function gcInitFromHash() {
-  const m = window.location.hash.match(/^#guidance(?:\/([\w-]+))?$/);
-  if (m) setModule('guidance', m[1]);
+
+// ---------------------------------------------------------------------------
+// Dossiers: saved, IUCLID-style, editable. The active dossier feeds Risk assessment and Guidance for applicants.
+// ---------------------------------------------------------------------------
+const DS_ACTIVE_KEY = 'kevidence.activeDossier';
+var ds = { info: null, list: [], activeId: '', dossier: null, recordId: '', record: null, dirty: false, tab: 'ds-list' };
+try { ds.activeId = localStorage.getItem(DS_ACTIVE_KEY) || ''; } catch (e) {}
+const DS_ICON = { endpoint_study_record: '▣', endpoint_summary: '∑', flexible_record: '▭', attachment_only: '✉' };
+const DS_FIELD_LABELS = { guideline: 'Guideline', glp: 'GLP (yes / no)', reference: 'Reference (author, year, title, report no.)', study_period: 'Study period',
+  conclusions: 'Conclusions', confidentiality_claim: 'Confidentiality claimed (yes / no)', confidentiality_justification: 'Justification for confidentiality (Art. 39 GFL)' };
+
+async function dsFetch(url, opts = {}) {
+  const res = await fetch(`${API_BASE}${url}`, opts);
+  let data = null;
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data?.detail || `HTTP ${res.status}`);
+  return data;
+}
+function dsJson(method, body) { return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }; }
+function dsSize(b) { return b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} kB`; }
+function dsClassBadge(c, label) { return `<span class="ds-class ${escapeHtml(c)}">${escapeHtml(label || ds.info?.storage.classes[c] || c)}</span>`; }
+function dsDomainLabel(id) { return id ? (state.domainInfo?.[id]?.label || id) : 'not set'; }
+function dsSetActive(id) {
+  ds.activeId = id || '';
+  try { id ? localStorage.setItem(DS_ACTIVE_KEY, id) : localStorage.removeItem(DS_ACTIVE_KEY); } catch (e) {}
+  dsRenderChip();
+  dsRenderStartCard();
+  if (typeof gc !== 'undefined' && gc.rid) { gcRenderDossierCard(); gcEvaluate(); }
+}
+function dsActiveSummary() { return ds.list.find(d => d.id === ds.activeId) || null; }
+function dsRenderChip() {
+  const d = dsActiveSummary();
+  const chip = $('dossierChip');
+  chip.classList.toggle('none', !d);
+  chip.textContent = d ? `Dossier: ${d.name}` : 'No dossier — choose one';
+  chip.title = d ? `${d.classification_label} · ${d.records} records · ${d.files} files — open in Dossiers` : 'Open Dossiers';
+  $('dsNavName').textContent = ds.dossier ? ds.dossier.name : 'None open';
+  document.querySelectorAll('.gstep[data-needs-dossier]').forEach(b => { b.disabled = !ds.dossier; b.style.opacity = ds.dossier ? '' : '.45'; });
+  updateContext();
+}
+async function dsLoadList() {
+  const data = await dsFetch('/dossiers');
+  ds.info = data;
+  ds.list = data.dossiers;
+  if (ds.activeId && !ds.list.some(d => d.id === ds.activeId)) dsSetActive('');
+  dsRenderList(); dsRenderStorage(); dsRenderChip(); dsRenderStartCard();
+  return data;
+}
+function dsRenderList() {
+  const s = ds.info.storage;
+  $('dsCaveatText').textContent = s.caveat;
+  $('dsPolicyNote').textContent = s.note;
+  $('dsListBody').innerHTML = ds.list.length ? `<table class="sample-table ds-table"><thead><tr><th>Dossier</th><th>Contains</th><th>Domain</th><th>Records</th><th>Files</th><th>Updated</th><th></th></tr></thead><tbody>${ds.list.map(d => `
+      <tr class="${d.id === ds.activeId ? 'active-row' : ''}"><td><strong>${escapeHtml(d.name)}</strong>${d.id === ds.activeId ? ' <span class="badge grounded">active</span>' : ''}<br><span class="muted">${escapeHtml(d.status.replace('_', ' '))}${d.meta.substance ? ` · ${escapeHtml(d.meta.substance)}` : ''}</span></td>
+      <td>${dsClassBadge(d.classification, d.classification_label)}</td><td>${escapeHtml(dsDomainLabel(d.meta.domain))}</td><td>${d.records}</td><td>${d.files} · ${dsSize(d.bytes)}</td>
+      <td class="muted">${escapeHtml((d.updated_at || '').replace('T', ' ').slice(0, 16))}</td>
+      <td style="white-space:nowrap"><button class="secondary" data-dopen="${escapeHtml(d.id)}">Open</button></td></tr>`).join('')}</tbody></table>`
+    : '<p class="muted">No dossier yet. Create one below — from files, a ZIP, an IUCLID .i6z, or empty to write it here.</p>';
+  const allowed = s.allowed_classes;
+  $('dsNewClass').innerHTML = Object.entries(s.classes).map(([k, label], i) => {
+    const ok = allowed.includes(k);
+    return `<label style="text-transform:none;letter-spacing:0;font-weight:600;color:${ok ? 'var(--text)' : 'var(--text2)'};font-size:13px;display:flex;gap:8px;align-items:center">
+      <input type="radio" name="dsNewClass" value="${k}" style="width:auto"${ok ? '' : ' disabled'}${ok && k === (allowed.includes('non_confidential') ? 'non_confidential' : allowed[0]) ? ' checked' : ''}> ${dsClassBadge(k, label)}
+      ${ok ? '' : '<span class="muted">— not allowed on this server (its administrator has not declared it fit for confidential data)</span>'}</label>`;
+  }).join('') + (allowed.length ? '' : '<p class="muted">This server stores no dossiers. Use the one-time upload in Risk assessment › Start.</p>');
+  $('dsCreateBtn').disabled = $('dsDemoBtn').disabled = !allowed.length;
+  const opts = '<option value="">Detect from the files</option>' + Object.values(state.domainInfo || {}).map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.label)}</option>`).join('');
+  ['dsNewDomain', 'dsDomain'].forEach(id => { const v = $(id).value; $(id).innerHTML = opts; $(id).value = v; });
+  $('dsAppType').innerHTML = '<option value="">Detect from the files</option>' + Object.entries(ds.info.application_types).map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v)}</option>`).join('');
+  $('dsStatus').innerHTML = ds.info.statuses.map(x => `<option value="${x}">${x.replace('_', ' ')}</option>`).join('');
+}
+function dsRenderStorage() {
+  const s = ds.info.storage;
+  $('dsStorageBody').innerHTML = `
+    <p class="help"><strong>This server:</strong> ${escapeHtml(s.note)} Policy <code>KEVIDENCE_DOSSIER_STORAGE=${escapeHtml(s.policy)}</code>.</p>
+    <div class="ds-caveat">${escapeHtml(s.caveat)}</div>
+    <h3>What is stored, and how</h3>
+    <ul class="clean">
+      <li>Files, their extracted text, record text and the dossier's details, in this server's state directory, until you delete the dossier or the file.</li>
+      <li>Encrypted at rest (AES-256-GCM, key derived from the server secret). That protects a copied database file. It does not protect against the people who run this server, or a server that is compromised.</li>
+      <li>Only you can see your dossiers. There is no sharing yet.</li>
+      <li>Deleting a dossier removes its files and records, and overwrites them in the database file.</li>
+      <li>Limits: ${s.limits.dossiers} dossiers, ${s.limits.dossier_mb} MB per dossier, ${s.limits.user_mb} MB in total.</li>
+      <li>AI: nothing from a dossier is sent to an AI provider unless you tick it for that run, as everywhere in KEvidence.</li>
+    </ul>
+    <h3>Before you store a real application</h3>
+    <ul class="clean">
+      <li>Who operates this server, in which country, under which contract? Who has administrator access?</li>
+      <li>Is it approved for confidential business information (Art. 39 of Regulation (EC) No 178/2002) and personal data (GDPR, Regulation (EU) 2018/1725 for EU bodies)?</li>
+      <li>Are backups and logs protected and time-limited? How long is data kept after deletion in backups?</li>
+      <li>If any answer is unknown: use fictional or sanitised material, or the one-time upload paths, which keep nothing.</li>
+    </ul>
+    <h3>For the administrator</h3>
+    <p class="help"><code>KEVIDENCE_DOSSIER_STORAGE=off</code> stores nothing; <code>standard</code> (default) stores demo and non-confidential dossiers; <code>confidential</code> also stores confidential ones — set it only on infrastructure approved for that. Limits: <code>KEVIDENCE_MAX_DOSSIERS</code>, <code>KEVIDENCE_MAX_DOSSIER_STORAGE_MB</code>.</p>`;
+}
+function dsShowTab(tab) {
+  if (!$(tab)) tab = 'ds-list';
+  if (document.querySelector(`.gstep[data-dtab="${tab}"]`)?.hasAttribute('data-needs-dossier') && !ds.dossier) tab = 'ds-list';
+  if (ds.dirty && ds.tab === 'ds-structure' && tab !== 'ds-structure' && !confirm('Leave without saving the record?')) return;
+  ds.tab = tab;
+  document.querySelectorAll('.gstep[data-dtab]').forEach(s => s.classList.toggle('active', s.dataset.dtab === tab));
+  document.querySelectorAll('.ds-tab').forEach(t => t.classList.toggle('active', t.id === tab));
+  if (typeof moduleSetHash === 'function') moduleSetHash();
+}
+async function dsOpen(id, tab) {
+  ds.dossier = await dsFetch(`/dossiers/${encodeURIComponent(id)}`);
+  ds.recordId = ''; ds.record = null; ds.dirty = false;
+  if (ds.activeId !== id) dsSetActive(id);
+  dsRenderOpen();
+  dsShowTab(tab || 'ds-overview');
+}
+function dsRenderOpen() {
+  const d = ds.dossier;
+  $('dsOvTitle').textContent = d.name;
+  const sections = d.toc.filter(s => s.records).length;
+  $('dsOvStats').innerHTML = `${dsClassBadge(d.classification, d.classification_label)} · ${d.records} records in ${sections} sections · ${d.files} files (${dsSize(d.bytes)}) · status ${escapeHtml(d.status.replace('_', ' '))} · created ${escapeHtml(d.created_at.slice(0, 10))}`;
+  const m = d.meta;
+  $('dsName').value = d.name; $('dsStatus').value = d.status; $('dsDomain').value = m.domain || ''; $('dsAppType').value = m.application_type || '';
+  $('dsApplicant').value = m.applicant || ''; $('dsSubstance').value = m.substance || ''; $('dsRef').value = m.dossier_ref || '';
+  $('dsProgramme').value = m.regulatory_programme || ''; $('dsStudies').value = m.notified_study_ids || ''; $('dsDesc').value = m.description || '';
+  $('dsOvClass').innerHTML = `Declared as ${dsClassBadge(d.classification, d.classification_label)}. ${d.classification === 'confidential' ? 'This server accepted it because its administrator declared it fit for confidential data.' : 'If it turns out to contain confidential business information or personal data, delete it unless this server is approved for that.'}`;
+  dsRenderTree(); dsRenderFiles(); dsRenderChip(); dsRenderList();
+}
+function dsRenderTree() {
+  const d = ds.dossier;
+  const leaf = new Set(ds.info.leaf_sections);
+  $('dsTree').innerHTML = d.toc.map(s => {
+    const top = !s.number.includes('.') && !leaf.has(s.number);
+    const recs = d.record_list.filter(r => r.section === s.number);
+    const head = `<div class="ds-sec${top ? ' top' : ''}${s.standard ? '' : ' ext'}"><span class="no">${escapeHtml(s.number)}</span><span class="ttl">${escapeHtml(s.title)}</span>
+      ${leaf.has(s.number) ? `<span class="cnt${recs.length ? '' : ' zero'}">${recs.length}</span><button class="add" title="Add a record to ${escapeHtml(s.number)}" data-dadd="${escapeHtml(s.number)}">+</button>` : ''}</div>`;
+    return head + recs.map(r => `<button class="ds-rec${r.id === ds.recordId ? ' on' : ''}" data-drec="${escapeHtml(r.id)}" data-icon="${DS_ICON[r.kind] || '▭'}" title="${escapeHtml(ds.info.record_kinds[r.kind] || '')}">${escapeHtml(r.name)}${r.edited ? '<span class="edited">●</span>' : ''}</button>`).join('');
+  }).join('');
+}
+async function dsOpenRecord(id) {
+  if (ds.dirty && !confirm('Discard unsaved changes to the current record?')) return;
+  ds.record = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/records/${encodeURIComponent(id)}`);
+  ds.recordId = id; ds.dirty = false;
+  dsRenderTree(); dsRenderEditor();
+}
+function dsRenderEditor() {
+  const r = ds.record, d = ds.dossier;
+  if (!r) { $('dsEditor').innerHTML = '<p class="muted">Choose a record, or + to add one to a section.</p>'; return; }
+  const secOpts = ds.info.leaf_sections.map(n => { const s = ds.info.sections.find(x => x.number === n); return `<option value="${escapeHtml(n)}"${n === r.section ? ' selected' : ''}>${escapeHtml(n)} ${escapeHtml(s?.title || '')}</option>`; }).join('');
+  const kindOpts = Object.entries(ds.info.record_kinds).map(([k, v]) => `<option value="${k}"${k === r.kind ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('');
+  const fields = r.fields || {};
+  const fieldHtml = Object.entries(DS_FIELD_LABELS).map(([k, label]) => {
+    const long = k === 'conclusions' || k === 'confidentiality_justification';
+    return `<div${long ? ' style="grid-column:1/-1"' : ''}><label for="dsF_${k}">${escapeHtml(label)}</label>${long ? `<textarea id="dsF_${k}" data-dfield="${k}" style="min-height:60px">${escapeHtml(fields[k] || '')}</textarea>` : `<input id="dsF_${k}" data-dfield="${k}" value="${escapeHtml(fields[k] || '')}">`}</div>`;
+  }).join('');
+  const files = d.file_list;
+  const att = (r.attachments || []).map(fid => files.find(f => f.id === fid)).filter(Boolean);
+  const other = files.filter(f => !(r.attachments || []).includes(f.id));
+  $('dsEditor').innerHTML = `
+    <div class="grid"><div><label for="dsRName">Record name</label><input id="dsRName" value="${escapeHtml(r.name || '')}"></div>
+      <div><label for="dsRSection">Section</label><select id="dsRSection">${secOpts}</select></div>
+      <div><label for="dsRKind">Record type</label><select id="dsRKind">${kindOpts}</select></div>
+      <div class="muted" style="align-self:end">${r.origin === 'upload' ? `From upload <code>${escapeHtml(r.source?.file || '')}</code>${r.source?.section_reason ? ` — filed here because it ${escapeHtml(r.source.section_reason)}` : ''}` : r.origin === 'i6z' ? `Imported from ${escapeHtml(r.source?.file || '')} (${escapeHtml(r.source?.iuclid_type || '')})` : 'Written here'}${r.edited ? ' · edited' : ' · not edited'}</div></div>
+    <details style="margin-top:10px" ${Object.values(fields).some(Boolean) ? 'open' : ''}><summary class="muted">Study and confidentiality fields</summary><div class="grid" style="margin-top:8px">${fieldHtml}</div></details>
+    <label for="dsRText" style="margin-top:12px">Text</label>
+    <textarea id="dsRText" class="ds-text">${escapeHtml(r.text || '')}</textarea>
+    <div class="muted" style="font-size:12px">${(r.text || '').length.toLocaleString()} characters.${r.origin === 'upload' && !r.edited ? ' Pre-filled with the file\'s extracted text; the file itself stays attached unchanged.' : ''}</div>
+    <h3>Attachments</h3>
+    ${att.length ? `<ul class="clean">${att.map(f => `<li>${escapeHtml(f.path)} <span class="muted">${dsSize(f.size)}</span> <a href="#" data-dfile-text="${f.id}" style="color:var(--accent)">text</a> · <a href="#" data-dfile-dl="${f.id}" style="color:var(--accent)">download</a> · <a href="#" data-ddetach="${f.id}" style="color:var(--text2)">detach</a></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}
+    ${other.length ? `<div class="grid"><div><select id="dsRAttach"><option value="">Attach a file of this dossier…</option>${other.map(f => `<option value="${f.id}">${escapeHtml(f.path)}</option>`).join('')}</select></div></div>` : ''}
+    <div class="actions"><button class="primary" id="dsRSave">Save record</button><button class="ghost" id="dsRDelete">Delete record</button><span class="ds-dirty" id="dsRDirty"></span><span class="muted" id="dsRHint" style="align-self:center"></span></div>
+    <div id="dsRFileText"></div>`;
+}
+function dsMarkDirty() { ds.dirty = true; const el = $('dsRDirty'); if (el) el.textContent = 'Unsaved changes'; }
+async function dsSaveRecord() {
+  const fields = {};
+  document.querySelectorAll('[data-dfield]').forEach(el => { fields[el.dataset.dfield] = el.value; });
+  const body = { name: $('dsRName').value, section: $('dsRSection').value, kind: $('dsRKind').value, text: $('dsRText').value, fields };
+  $('dsRHint').textContent = 'Saving…';
+  try {
+    ds.record = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/records/${encodeURIComponent(ds.recordId)}`, dsJson('PUT', body));
+    ds.dirty = false;
+    await dsRefresh();
+    dsRenderEditor();
+    $('dsRHint').textContent = 'Saved.';
+  } catch (e) { $('dsRHint').textContent = `Not saved: ${e.message}`; }
+}
+async function dsSetAttachments(list) {
+  ds.record = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/records/${encodeURIComponent(ds.recordId)}`, dsJson('PUT', { attachments: list }));
+  await dsRefresh(); dsRenderEditor();
+}
+async function dsRefresh() {
+  ds.dossier = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}`);
+  ds.list = (await dsFetch('/dossiers')).dossiers;
+  dsRenderOpen();
+}
+function dsRenderFiles() {
+  const d = ds.dossier;
+  const sec = n => ds.info.sections.find(s => s.number === n);
+  $('dsFilesBody').innerHTML = d.file_list.length ? `<table class="sample-table ds-table"><thead><tr><th>File</th><th>Size</th><th>Pages</th><th>Recognised as</th><th>Filed under</th><th></th></tr></thead><tbody>${d.file_list.map(f => `
+    <tr><td>${escapeHtml(f.path)}${f.error ? `<br><span class="sani-check-ko">${escapeHtml(f.error)}</span>` : ''}${f.unsearchable_pages ? `<br><span class="muted">${f.unsearchable_pages} page(s) without text — OCR needed</span>` : ''}</td>
+    <td>${dsSize(f.size)}</td><td>${f.pages || '–'}</td><td>${escapeHtml(f.role_label || '—')}</td>
+    <td>${f.section ? `${escapeHtml(f.section)} ${escapeHtml(sec(f.section)?.title || '')}<br><span class="muted">${escapeHtml(f.section_reason || '')}</span>` : '—'}</td>
+    <td style="white-space:nowrap"><a href="#" data-dfile-text="${f.id}" style="color:var(--accent)">Text</a> · <a href="#" data-dfile-dl="${f.id}" style="color:var(--accent)">Download</a> · <a href="#" data-dfile-del="${f.id}" style="color:var(--text2)">Delete</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No files. Add some above, or write records in Structure &amp; editing.</p>';
+}
+async function dsShowFileText(fid, target) {
+  const t = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/files/${encodeURIComponent(fid)}/text`);
+  $(target).innerHTML = `<h3>${escapeHtml(t.path)}</h3><pre class="ds-pages">${t.pages.length ? t.pages.map((p, i) => `── page ${i + 1} ──\n${escapeHtml(p)}`).join('\n') : 'No text could be extracted.'}</pre>`;
+  $(target).scrollIntoView({ block: 'nearest' });
+}
+async function dsDownload(url, fallback) {
+  const res = await fetch(`${API_BASE}${url}`);
+  if (!res.ok) { let m = `HTTP ${res.status}`; try { m = (await res.json()).detail || m; } catch (e) {} throw new Error(m); }
+  const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || fallback;
+  const blob = await res.blob();
+  return { blob, name };
+}
+function dsPickedUploads(...ids) {
+  const out = [];
+  ids.forEach(id => [...($(id).files || [])].forEach(f => out.push([f, f.webkitRelativePath || f.name])));
+  return out;
+}
+async function dsCreate(demo = false) {
+  const cls = demo ? 'demo' : document.querySelector('input[name="dsNewClass"]:checked')?.value;
+  const fd = new FormData();
+  fd.append('name', demo ? 'Demo feed additive dossier (fictional)' : ($('dsNewName').value.trim() || 'Untitled dossier'));
+  fd.append('classification', cls || '');
+  fd.append('acknowledged', $('dsNewAck').checked ? '1' : '');
+  fd.append('meta', JSON.stringify(demo ? { domain: 'feed', notified_study_ids: 'STUDY-DEMO-0042, STUDY-DEMO-0099' } : { domain: $('dsNewDomain').value }));
+  if (demo) {
+    const blob = await (await fetch(`${APP_BASE}/samples/completeness_demo_dossier.zip`)).blob();
+    fd.append('files', new File([blob], 'completeness_demo_dossier.zip'), 'completeness_demo_dossier.zip');
+  } else {
+    dsPickedUploads('dsNewFiles', 'dsNewFolder').forEach(([f, n]) => fd.append('files', f, n));
+  }
+  $('dsCreateHint').textContent = 'Creating and filing…';
+  $('dsCreateBtn').disabled = $('dsDemoBtn').disabled = true;
+  try {
+    const out = await dsFetch('/dossiers', { method: 'POST', body: fd });
+    ['dsNewFiles', 'dsNewFolder', 'dsNewName'].forEach(id => { $(id).value = ''; });
+    $('dsNewAck').checked = false;
+    $('dsCreateHint').textContent = `Created: ${out.added.records.length} record(s) from ${out.added.files.length} file(s).${out.added.notes.length ? ` Notes: ${out.added.notes.slice(0, 3).join(' ')}` : ''}`;
+    await dsLoadList();
+    await dsOpen(out.dossier.id, out.added.records.length ? 'ds-structure' : 'ds-overview');
+  } catch (e) { $('dsCreateHint').textContent = `Not created: ${e.message}`; }
+  finally { $('dsCreateBtn').disabled = $('dsDemoBtn').disabled = !ds.info?.storage.allowed_classes.length; }
+}
+// The dossier as every other module reads it: one ZIP of its files plus edited records, used like an upload.
+async function dsMaterialise(id) {
+  const { blob, name } = await dsDownload(`/dossiers/${encodeURIComponent(id)}/export?format=zip`, 'dossier.zip');
+  return [{ file: new File([blob], name, { type: 'application/zip' }), name }];
+}
+async function dsUseInAssessment(id) {
+  const summary = ds.list.find(d => d.id === id) || ds.dossier;
+  setModule('assess');
+  showTab('start');
+  $('intakeHint').textContent = `Reading saved dossier “${summary?.name || ''}”…`;
+  try {
+    const m = summary?.meta || {};
+    if (m.notified_study_ids) $('intakeStudies').value = m.notified_study_ids;
+    const uploads = await dsMaterialise(id);
+    await runIntake(m.domain || '', uploads, { applicant: m.applicant || '', dossier_ref: m.dossier_ref || '', application_type: m.application_type || '', substance: m.substance || '' });
+    state.dossierId = id;
+  } catch (e) { $('intakeHint').textContent = `Failed: ${e.message}`; }
+}
+function dsRenderStartCard() {
+  const el = $('intakeSaved');
+  if (!el || !ds.info) return;
+  const opts = ds.list.map(d => `<option value="${escapeHtml(d.id)}"${d.id === ds.activeId ? ' selected' : ''}>${escapeHtml(d.name)} (${escapeHtml(d.classification_label)})</option>`).join('');
+  el.innerHTML = ds.list.length
+    ? `<label for="intakeSavedSel">Saved dossier</label><div style="display:flex;gap:8px"><select id="intakeSavedSel">${opts}</select><button class="primary" id="intakeSavedBtn" style="white-space:nowrap">Read it</button></div>
+       <p class="muted" style="font-size:12px;margin-top:4px">Its files and edited records, with its details (applicant, domain, application type, study IDs) taking precedence. <a href="#" data-module-jump="dossiers" style="color:var(--accent)">Manage dossiers</a></p>`
+    : `<p class="muted">No saved dossier. <a href="#" data-module-jump="dossiers" style="color:var(--accent)">Create one in Dossiers</a> to keep, edit and reuse it — or upload once below.</p>`;
+  $('intakeSavedBtn')?.addEventListener('click', () => { const id = $('intakeSavedSel').value; dsSetActive(id); dsUseInAssessment(id); });
+}
+
+$('dossierChip').addEventListener('click', () => { setModule('dossiers'); if (ds.activeId && !ds.dossier) dsOpen(ds.activeId).catch(() => {}); });
+document.querySelectorAll('.gstep[data-dtab]').forEach(b => b.addEventListener('click', () => dsShowTab(b.dataset.dtab)));
+document.addEventListener('click', e => {
+  const mj = e.target.closest('[data-module-jump]');
+  if (mj) { e.preventDefault(); setModule(mj.dataset.moduleJump); }
+});
+$('dsShell').addEventListener('click', async e => {
+  const t = e.target;
+  const jump = t.closest('[data-djump]');
+  if (jump) { e.preventDefault(); dsShowTab(jump.dataset.djump); return; }
+  const open = t.closest('[data-dopen]');
+  if (open) { dsOpen(open.dataset.dopen).catch(err => alert(err.message)); return; }
+  const rec = t.closest('[data-drec]');
+  if (rec) { dsOpenRecord(rec.dataset.drec).catch(err => alert(err.message)); return; }
+  const add = t.closest('[data-dadd]');
+  if (add) {
+    if (ds.dirty && !confirm('Discard unsaved changes to the current record?')) return;
+    try {
+      const r = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/records`, dsJson('POST', { section: add.dataset.dadd, name: 'New record' }));
+      ds.dirty = false; ds.recordId = r.id; ds.record = r;
+      await dsRefresh(); dsRenderEditor(); $('dsRName').focus(); $('dsRName').select();
+    } catch (err) { alert(err.message); }
+    return;
+  }
+  const ft = t.closest('[data-dfile-text]');
+  if (ft) { e.preventDefault(); dsShowFileText(ft.dataset.dfileText, ds.tab === 'ds-structure' ? 'dsRFileText' : 'dsFileText').catch(err => alert(err.message)); return; }
+  const fdl = t.closest('[data-dfile-dl]');
+  if (fdl) { e.preventDefault(); try { const { blob, name } = await dsDownload(`/dossiers/${encodeURIComponent(ds.dossier.id)}/files/${encodeURIComponent(fdl.dataset.dfileDl)}`, 'file'); downloadBlob(blob, name); } catch (err) { alert(err.message); } return; }
+  const fdel = t.closest('[data-dfile-del]');
+  if (fdel) {
+    e.preventDefault();
+    if (!confirm('Delete this file from the dossier? Records keep their text.')) return;
+    try { await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/files/${encodeURIComponent(fdel.dataset.dfileDel)}`, { method: 'DELETE' }); await dsRefresh(); } catch (err) { alert(err.message); }
+    return;
+  }
+  const det = t.closest('[data-ddetach]');
+  if (det) { e.preventDefault(); dsSetAttachments((ds.record.attachments || []).filter(x => x !== det.dataset.ddetach)).catch(err => alert(err.message)); return; }
+  const ex = t.closest('[data-dexport]');
+  if (ex) {
+    $('dsExportHint').textContent = 'Preparing…';
+    try { const { blob, name } = await dsDownload(`/dossiers/${encodeURIComponent(ds.dossier.id)}/export?format=${ex.dataset.dexport}`, `dossier.${ex.dataset.dexport}`); downloadBlob(blob, name); $('dsExportHint').textContent = `Downloaded ${name}.`; }
+    catch (err) { $('dsExportHint').textContent = `Export failed: ${err.message}`; }
+    return;
+  }
+  if (t.id === 'dsRSave') { dsSaveRecord(); return; }
+  if (t.id === 'dsRDelete') {
+    if (!confirm('Delete this record? Its attached files stay in the dossier.')) return;
+    try { await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/records/${encodeURIComponent(ds.recordId)}`, { method: 'DELETE' }); ds.recordId = ''; ds.record = null; ds.dirty = false; await dsRefresh(); dsRenderEditor(); } catch (err) { alert(err.message); }
+  }
+});
+$('dsShell').addEventListener('input', e => { if (e.target.closest('#dsEditor')) dsMarkDirty(); });
+$('dsShell').addEventListener('change', e => {
+  if (e.target.id === 'dsRAttach' && e.target.value) dsSetAttachments([...(ds.record.attachments || []), e.target.value]).catch(err => alert(err.message));
+  else if (e.target.closest('#dsEditor')) dsMarkDirty();
+});
+$('dsCreateBtn').addEventListener('click', () => dsCreate(false));
+$('dsDemoBtn').addEventListener('click', () => dsCreate(true));
+$('dsSaveMeta').addEventListener('click', async () => {
+  $('dsMetaHint').textContent = 'Saving…';
+  try {
+    await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}`, dsJson('PATCH', { name: $('dsName').value, status: $('dsStatus').value, meta: {
+      domain: $('dsDomain').value, application_type: $('dsAppType').value, applicant: $('dsApplicant').value, substance: $('dsSubstance').value,
+      dossier_ref: $('dsRef').value, regulatory_programme: $('dsProgramme').value, notified_study_ids: $('dsStudies').value, description: $('dsDesc').value } }));
+    await dsRefresh();
+    $('dsMetaHint').textContent = 'Saved.';
+  } catch (e) { $('dsMetaHint').textContent = `Not saved: ${e.message}`; }
+});
+$('dsDeleteBtn').addEventListener('click', async () => {
+  if (!confirm(`Delete “${ds.dossier.name}” with all its files and records? There is no undo.`)) return;
+  try {
+    await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}`, { method: 'DELETE' });
+    if (ds.activeId === ds.dossier.id) dsSetActive('');
+    ds.dossier = null; ds.record = null; ds.recordId = '';
+    await dsLoadList(); dsShowTab('ds-list');
+  } catch (e) { alert(e.message); }
+});
+$('dsAddFilesBtn').addEventListener('click', async () => {
+  const picked = dsPickedUploads('dsAddFiles');
+  if (!picked.length) return;
+  const fd = new FormData();
+  picked.forEach(([f, n]) => fd.append('files', f, n));
+  $('dsAddHint').textContent = 'Adding and filing…';
+  try {
+    const out = await dsFetch(`/dossiers/${encodeURIComponent(ds.dossier.id)}/files`, { method: 'POST', body: fd });
+    $('dsAddFiles').value = '';
+    $('dsAddHint').textContent = `Added ${out.added.files.length} file(s), ${out.added.records.length} record(s).`;
+    await dsRefresh();
+  } catch (e) { $('dsAddHint').textContent = `Not added: ${e.message}`; }
+});
+$('dsUseAssess').addEventListener('click', () => dsUseInAssessment(ds.dossier.id));
+$('dsUseGuidance').addEventListener('click', () => { dsSetActive(ds.dossier.id); setModule('guidance', 'gc-profile'); });
+window.addEventListener('beforeunload', e => { if (ds.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+(function moduleInitFromHash() {
+  const m = window.location.hash.match(/^#(guidance|dossiers|assess)(?:\/([\w-]+))?$/);
+  const mod = m ? m[1] : 'dossiers';
+  const tab = m ? m[2] : '';
+  setModule(mod, mod === 'dossiers' ? 'ds-list' : tab);
+  dsLoadList().then(() => {
+    if (mod === 'dossiers' && tab && tab !== 'ds-list' && ds.activeId) return dsOpen(ds.activeId, tab);
+  }).catch(err => { $('dsListBody').innerHTML = `<span class="sani-check-ko">${escapeHtml(err.message)}</span>`; });
 })();
 </script>
 </body>

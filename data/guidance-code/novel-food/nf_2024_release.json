@@ -127,6 +127,28 @@
           "label": "1.6 Engineered nanomaterial",
           "short": "1.6"
         }
+      ],
+      "dossier_cues": [
+        {
+          "pattern": "\\bcell(-|\\s)?(based|cultured?|culture)\\b|\\bcultivated\\s+meat\\b|\\btissue\\s+culture\\b",
+          "value": "cell_culture"
+        },
+        {
+          "pattern": "\\bmycoprotein\\b|\\bfungal\\s+biomass\\b|\\bfilamentous\\s+fung|\\bmicro-?algae?\\b|\\byeast\\b|\\bbacterial\\s+biomass\\b|\\bfermentation[-\\s]derived\\s+biomass\\b",
+          "value": "microorganism"
+        },
+        {
+          "pattern": "\\bengineered\\s+nanomaterial\\b",
+          "value": "nanomaterial"
+        },
+        {
+          "pattern": "\\binsects?\\b|\\blarvae\\b|\\bmealworm\\b|\\bcricket\\b",
+          "value": "animal"
+        },
+        {
+          "pattern": "\\b(seeds?|leaves|leaf|roots?|fruits?|berr(y|ies))\\s+of\\b|\\bplant\\s+extract\\b|\\bbotanical\\b",
+          "value": "plant"
+        }
       ]
     },
     {
@@ -141,7 +163,13 @@
           "microorganism",
           "cell_culture"
         ]
-      }
+      },
+      "dossier_cues": [
+        {
+          "pattern": "\\bbiomass\\b|\\bwhole\\s+cells?\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "qps",
@@ -164,14 +192,26 @@
       "type": "bool",
       "label": "The novel food is, or contains a fraction of, particles in the nanoscale",
       "short": "nanoscale fraction",
-      "help": "Answer yes also when a nanoscale fraction cannot be excluded."
+      "help": "Answer yes also when a nanoscale fraction cannot be excluded.",
+      "dossier_cues": [
+        {
+          "pattern": "\\bnano(particles?|scale|material|-?sized)\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "contains_protein",
       "kind": "profile",
       "type": "bool",
       "label": "The novel food contains protein (any amount that is not negligible)",
-      "short": "contains protein"
+      "short": "contains protein",
+      "dossier_cues": [
+        {
+          "pattern": "\\b(crude\\s+)?protein\\s+(content|concentrate|isolate)\\b|\\bprotein\\s*\\(\\s*%|\\bsource\\s+of\\s+protein\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "protein_share_ar",
@@ -193,21 +233,39 @@
       "kind": "profile",
       "type": "bool",
       "label": "The proposed uses include food supplements",
-      "short": "food supplement use"
+      "short": "food supplement use",
+      "dossier_cues": [
+        {
+          "pattern": "\\bfood\\s+supplements?\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "infants",
       "kind": "profile",
       "type": "bool",
       "label": "The target population includes infants below 16 weeks of age",
-      "short": "infants < 16 weeks"
+      "short": "infants < 16 weeks",
+      "dossier_cues": [
+        {
+          "pattern": "\\binfant\\s+formula\\b|\\binfants?\\s+(below|under|younger\\s+than)\\s+16\\s+weeks\\b|\\bfollow-on\\s+formula\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "micronutrient_source",
       "kind": "profile",
       "type": "bool",
       "label": "The novel food is proposed as a source of a vitamin or mineral",
-      "short": "micronutrient source"
+      "short": "micronutrient source",
+      "dossier_cues": [
+        {
+          "pattern": "\\bsource\\s+of\\s+(vitamin|calcium|iron|zinc|magnesium|selenium|iodine|minerals?)\\b",
+          "value": true
+        }
+      ]
     },
     {
       "id": "hbgv_available",
@@ -1191,5 +1249,24 @@
       "label": "DIAAS calculation (Appendix C)",
       "note": "Named only; not run by KEvidence."
     }
+  },
+  "data_sections": {
+    "identity.particle_size": "4",
+    "identity": "1.1",
+    "composition.viable_cells": "1.2",
+    "composition.stability": "4",
+    "composition": "1.2",
+    "production": "3.1",
+    "specifications": "1.4",
+    "history": "F.3",
+    "intake": "3.5",
+    "adme": "7.1",
+    "tox.genotox": "7.6",
+    "tox.repeated_dose": "7.5",
+    "tox.reproductive": "7.8",
+    "tox.chronic": "7.7",
+    "tox.ttc": "7.12",
+    "nutrition": "F.1",
+    "allergenicity": "F.2"
   }
 }
