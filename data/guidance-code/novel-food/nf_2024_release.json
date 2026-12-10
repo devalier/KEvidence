@@ -1,0 +1,1195 @@
+{
+  "schema": "kevidence/guidance-as-code/0.1",
+  "release": {
+    "id": "nf-2024",
+    "version": "2024.0-exploratory.1",
+    "title": "Novel food applications: scientific requirements (exploratory digital rendering)",
+    "short_title": "Novel foods (2024 guidance)",
+    "panel": "NDA",
+    "source": {
+      "citation": "EFSA NDA Panel (2024). Guidance on the scientific requirements for an application for authorisation of a novel food in the context of Regulation (EU) 2015/2283 (Revision 1). EFSA Journal 2024;22(9):e8961.",
+      "doi": "10.2903/j.efsa.2024.8961",
+      "url": "https://doi.org/10.2903/j.efsa.2024.8961"
+    },
+    "text_status": "paraphrase",
+    "text_status_note": "Every statement below is the author's own paraphrase of the guidance, written to test whether its logic can be encoded. Nothing is quoted. Section numbers point to the EFSA Journal text, which is the only valid version.",
+    "legal_basis": [
+      "Regulation (EU) 2015/2283 on novel foods",
+      "Commission Implementing Regulation (EU) 2017/2469 (administrative and scientific requirements for applications)",
+      "Regulation (EU) No 1169/2011 on food information to consumers"
+    ],
+    "related_guidance": [
+      "EFSA Scientific Committee (2019): Threshold of Toxicological Concern (TTC)",
+      "EFSA Scientific Committee (2021): nanoscience and nanotechnology applied to the food and feed chain (human and animal health)",
+      "EFSA NDA Panel (2024): evaluation of sources of micronutrients",
+      "EFSA GMO Panel (2021, 2022): allergenicity assessment",
+      "EFSA Scientific Committee (2017): risk assessment of substances in food intended for infants below 16 weeks of age"
+    ]
+  },
+  "sections": [
+    {
+      "id": "gp",
+      "number": "GP",
+      "title": "General principles"
+    },
+    {
+      "id": "1",
+      "number": "1",
+      "title": "Identity of the novel food"
+    },
+    {
+      "id": "2",
+      "number": "2",
+      "title": "Production process"
+    },
+    {
+      "id": "3",
+      "number": "3",
+      "title": "Compositional data"
+    },
+    {
+      "id": "4",
+      "number": "4",
+      "title": "Specifications"
+    },
+    {
+      "id": "5",
+      "number": "5",
+      "title": "History of use of the novel food and/or of its source"
+    },
+    {
+      "id": "6",
+      "number": "6",
+      "title": "Proposed uses, use levels and anticipated intake"
+    },
+    {
+      "id": "7",
+      "number": "7",
+      "title": "Absorption, distribution, metabolism and excretion (ADME)"
+    },
+    {
+      "id": "8",
+      "number": "8",
+      "title": "Toxicological information"
+    },
+    {
+      "id": "9",
+      "number": "9",
+      "title": "Nutritional information"
+    },
+    {
+      "id": "10",
+      "number": "10",
+      "title": "Allergenicity"
+    },
+    {
+      "id": "11",
+      "number": "11",
+      "title": "Integration of evidence and concluding remarks"
+    }
+  ],
+  "facts": [
+    {
+      "id": "category",
+      "kind": "profile",
+      "type": "enum",
+      "label": "Novel food category",
+      "short": "category",
+      "help": "Which identity section of the guidance describes the novel food (Section 1.1 to 1.6).",
+      "options": [
+        {
+          "value": "chemically_defined",
+          "label": "1.1 Chemically defined substance(s)",
+          "short": "1.1"
+        },
+        {
+          "value": "microorganism",
+          "label": "1.2 Consists of, isolated from or produced from microorganisms, fungi or algae",
+          "short": "1.2"
+        },
+        {
+          "value": "plant",
+          "label": "1.3 Consists of, isolated from or produced from plants",
+          "short": "1.3"
+        },
+        {
+          "value": "animal",
+          "label": "1.4 Consists of, isolated from or produced from animals",
+          "short": "1.4"
+        },
+        {
+          "value": "cell_culture",
+          "label": "1.5 Cell or tissue culture",
+          "short": "1.5"
+        },
+        {
+          "value": "nanomaterial",
+          "label": "1.6 Engineered nanomaterial",
+          "short": "1.6"
+        }
+      ]
+    },
+    {
+      "id": "is_biomass",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The novel food is (or contains) the whole biomass or cells of the source organism",
+      "short": "biomass",
+      "ask_when": {
+        "fact": "category",
+        "in": [
+          "microorganism",
+          "cell_culture"
+        ]
+      }
+    },
+    {
+      "id": "qps",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The source microorganism is on the QPS list with no qualification excluding this use",
+      "short": "QPS source",
+      "help": "Qualified Presumption of Safety status of the taxonomic unit.",
+      "ask_when": {
+        "fact": "category",
+        "in": [
+          "microorganism",
+          "cell_culture"
+        ]
+      }
+    },
+    {
+      "id": "nano",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The novel food is, or contains a fraction of, particles in the nanoscale",
+      "short": "nanoscale fraction",
+      "help": "Answer yes also when a nanoscale fraction cannot be excluded."
+    },
+    {
+      "id": "contains_protein",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The novel food contains protein (any amount that is not negligible)",
+      "short": "contains protein"
+    },
+    {
+      "id": "protein_share_ar",
+      "kind": "profile",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "label": "Share (%) of the population Average Requirement (AR) for protein that the novel food provides at the proposed uses",
+      "short": "protein share of AR (%)",
+      "help": "In percent: 15 means 15 %. Leave empty if not yet estimated.",
+      "ask_when": {
+        "fact": "contains_protein",
+        "is": true
+      },
+      "unit": "%"
+    },
+    {
+      "id": "food_supplement",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The proposed uses include food supplements",
+      "short": "food supplement use"
+    },
+    {
+      "id": "infants",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The target population includes infants below 16 weeks of age",
+      "short": "infants < 16 weeks"
+    },
+    {
+      "id": "micronutrient_source",
+      "kind": "profile",
+      "type": "bool",
+      "label": "The novel food is proposed as a source of a vitamin or mineral",
+      "short": "micronutrient source"
+    },
+    {
+      "id": "hbgv_available",
+      "kind": "profile",
+      "type": "bool",
+      "label": "A health-based guidance value, or adequate toxicological data, already exist for the novel food or all its relevant constituents",
+      "short": "HBGV or adequate tox data exist"
+    },
+    {
+      "id": "concern_identified",
+      "kind": "result",
+      "type": "bool",
+      "label": "Data on identity, composition or history of use raise a safety concern",
+      "short": "concern identified",
+      "help": "For QPS units this is what lifts the presumption (Section 8.1)."
+    },
+    {
+      "id": "acute_concern",
+      "kind": "result",
+      "type": "bool",
+      "label": "Data raise a concern for acute effects",
+      "short": "acute concern"
+    },
+    {
+      "id": "systemic_absorption",
+      "kind": "result",
+      "type": "bool",
+      "label": "ADME Tier I shows systemic absorption of the novel food or its constituents",
+      "short": "systemic absorption (ADME I)"
+    },
+    {
+      "id": "metabolites_of_concern",
+      "kind": "result",
+      "type": "bool",
+      "label": "ADME Tier I identifies metabolites or degradation products of concern",
+      "short": "metabolites of concern (ADME I)"
+    },
+    {
+      "id": "adme_tier2_open",
+      "kind": "result",
+      "type": "bool",
+      "label": "ADME Tier II leaves questions open (e.g. accumulation, unusual kinetics)",
+      "short": "ADME II leaves questions open"
+    },
+    {
+      "id": "genotox_in_vitro_positive",
+      "kind": "result",
+      "type": "bool",
+      "label": "An in vitro genotoxicity test (TG 471 or TG 487) is positive",
+      "short": "in vitro genotox positive"
+    },
+    {
+      "id": "micronucleus_positive",
+      "kind": "result",
+      "type": "bool",
+      "label": "The in vitro micronucleus test (TG 487) is positive",
+      "short": "in vitro micronucleus positive"
+    },
+    {
+      "id": "repro_endocrine_signal",
+      "kind": "result",
+      "type": "bool",
+      "label": "The 90-day study shows effects on reproductive organs or endocrine activity",
+      "short": "repro/endocrine signal in 90-day study"
+    },
+    {
+      "id": "chronic_concern",
+      "kind": "result",
+      "type": "bool",
+      "label": "Subchronic findings or the expected long-term exposure call for chronic toxicity or carcinogenicity data",
+      "short": "chronic concern"
+    },
+    {
+      "id": "allergen_sequence_match",
+      "kind": "result",
+      "type": "bool",
+      "label": "A protein shows ≥ 35 % identity with a known allergen over a window of 80 amino acids",
+      "short": "≥ 35 % / 80 aa allergen match"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "nf/2024/req/gp-literature-search",
+      "section": "gp",
+      "ref": "General principles",
+      "title": "Systematic literature search",
+      "modality": "must",
+      "statement": "Carry out and report a literature search covering the novel food, its source and its constituents, with the search strategy, so that the assessment rests on all relevant published data.",
+      "applies_when": "always",
+      "reason": "Applies to every application."
+    },
+    {
+      "id": "nf/2024/req/gp-deviations",
+      "section": "gp",
+      "ref": "General principles",
+      "title": "Justify every deviation and omission",
+      "modality": "must",
+      "statement": "Where a data requirement is not met, or a method other than the recommended one is used, give a scientific justification next to the requirement concerned.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "judgement": [
+        "nf/2024/jn/waiver-justification"
+      ]
+    },
+    {
+      "id": "nf/2024/req/gp-3rs",
+      "section": "gp",
+      "ref": "General principles",
+      "title": "Replace, reduce and refine animal testing (3Rs)",
+      "modality": "should",
+      "statement": "Use non-animal approaches and existing data before new animal studies; animal studies only where needed to resolve a question the other evidence cannot.",
+      "applies_when": "always",
+      "reason": "Applies to every application."
+    },
+    {
+      "id": "nf/2024/req/1-identity",
+      "section": "1",
+      "ref": "1",
+      "title": "Identity of the novel food",
+      "modality": "must",
+      "statement": "Describe what the novel food is: name, source, form and any information needed to distinguish it from similar products.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "identity.description"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.1-chemical-identity",
+      "section": "1",
+      "ref": "1.1",
+      "title": "Chemical identifiers",
+      "modality": "must",
+      "statement": "Give the chemical identity of each defined substance: names, CAS number, molecular and structural formula, and machine-readable identifiers (InChI, InChIKey, SMILES).",
+      "applies_when": {
+        "fact": "category",
+        "is": "chemically_defined"
+      },
+      "satisfied_by": [
+        {
+          "data": "identity.chemical.identifiers"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.2-taxonomy",
+      "section": "1",
+      "ref": "1.2 + Appendix A",
+      "title": "Taxonomic identification and hazard identification of the strain",
+      "modality": "must",
+      "statement": "Identify the source microorganism, fungus or alga to strain level and identify its potential hazards (e.g. toxin production, antimicrobial resistance), following Appendix A.",
+      "applies_when": {
+        "fact": "category",
+        "in": [
+          "microorganism",
+          "cell_culture"
+        ]
+      },
+      "satisfied_by": [
+        {
+          "data": "identity.organism.taxonomy"
+        },
+        {
+          "data": "identity.organism.hazards"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.2-viable-cells",
+      "section": "1",
+      "ref": "1.2",
+      "title": "Viable cells of the source organism",
+      "modality": "must",
+      "statement": "Analyse the novel food for viable cells of the source organism.",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "category",
+            "in": [
+              "microorganism",
+              "cell_culture"
+            ]
+          },
+          {
+            "any": [
+              {
+                "fact": "is_biomass",
+                "is": true
+              },
+              {
+                "fact": "qps",
+                "is": false
+              }
+            ]
+          }
+        ]
+      },
+      "ambiguity": "The prose can be read as 'biomass AND non-QPS' or 'biomass OR non-QPS'. Encoded here as OR (the broader reading). This is exactly the kind of question the formalisation forces; check the EFSA Journal text.",
+      "satisfied_by": [
+        {
+          "data": "composition.viable_cells"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.3-botanical-identity",
+      "section": "1",
+      "ref": "1.3",
+      "title": "Botanical identification",
+      "modality": "must",
+      "statement": "Identify the plant source: scientific name (family, genus, species, variety or chemotype where relevant), the part used, and the geographical origin and growing conditions where they affect composition.",
+      "applies_when": {
+        "fact": "category",
+        "is": "plant"
+      },
+      "satisfied_by": [
+        {
+          "data": "identity.organism.taxonomy"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.4-animal-identity",
+      "section": "1",
+      "ref": "1.4",
+      "title": "Identification of the animal source",
+      "modality": "must",
+      "statement": "Identify the animal source (scientific name, life stage, part used) and how the animals are reared or caught.",
+      "applies_when": {
+        "fact": "category",
+        "is": "animal"
+      },
+      "satisfied_by": [
+        {
+          "data": "identity.organism.taxonomy"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.5-cell-line",
+      "section": "1",
+      "ref": "1.5",
+      "title": "Identity and origin of the cell or tissue culture",
+      "modality": "must",
+      "statement": "Identify the cell line or tissue, its organism of origin, how it was established, and its genetic stability over the production process.",
+      "applies_when": {
+        "fact": "category",
+        "is": "cell_culture"
+      },
+      "satisfied_by": [
+        {
+          "data": "identity.cell_line"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/1.6-nano",
+      "section": "1",
+      "ref": "1.6",
+      "title": "Nanoscale characterisation",
+      "modality": "must",
+      "statement": "Characterise the particle size distribution and nanoscale properties, and assess the nanoscale fraction following the EFSA guidance on nanomaterials (2021).",
+      "applies_when": {
+        "any": [
+          {
+            "fact": "category",
+            "is": "nanomaterial"
+          },
+          {
+            "fact": "nano",
+            "is": true
+          }
+        ]
+      },
+      "depends_on": [
+        "EFSA Scientific Committee (2021): nanoscience and nanotechnology applied to the food and feed chain (human and animal health)"
+      ],
+      "satisfied_by": [
+        {
+          "data": "identity.particle_size"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/2-production",
+      "section": "2",
+      "ref": "2 + Appendix B",
+      "title": "Production process",
+      "modality": "must",
+      "statement": "Describe the production process step by step, with input materials (using the Appendix B template where it applies), process conditions and controls, to show that the process is reproducible and does not introduce hazards.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "production.process"
+        },
+        {
+          "data": "production.input_materials"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/3-composition",
+      "section": "3",
+      "ref": "3",
+      "title": "Composition of representative batches",
+      "modality": "must",
+      "statement": "Report qualitative and quantitative composition, including contaminants and process-related substances, on several independently produced batches, with validated or accredited methods.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "composition.batches"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/3-stability",
+      "section": "3",
+      "ref": "3",
+      "title": "Stability",
+      "modality": "must",
+      "statement": "Show the stability of the novel food over its proposed shelf life and, where relevant, in the foods it is added to.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "composition.stability"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/4-specifications",
+      "section": "4",
+      "ref": "4",
+      "title": "Specifications",
+      "modality": "must",
+      "statement": "Propose specifications (parameters, limits, methods) that characterise the novel food and that the batch data support.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "specifications.table"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/5-history-of-use",
+      "section": "5",
+      "ref": "5",
+      "title": "History of use",
+      "modality": "must",
+      "statement": "Report any history of use of the novel food or its source, in the EU or elsewhere, with the populations and quantities concerned.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "history.use"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/6-uses-intake",
+      "section": "6",
+      "ref": "6",
+      "title": "Proposed uses and anticipated intake",
+      "modality": "must",
+      "statement": "List the proposed food categories, maximum use levels and target population, and estimate the anticipated intake by population group, using the FoodEx2-based food categories and the EFSA intake tools.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "intake.uses",
+          "model": "efsa:faim"
+        },
+        {
+          "data": "intake.estimate",
+          "model": "efsa:dietex"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/6.2-supplement-max",
+      "section": "6",
+      "ref": "6.2",
+      "title": "Maximum daily intake from food supplements",
+      "modality": "must",
+      "statement": "State the maximum daily intake proposed for food supplements and the population they are intended for.",
+      "applies_when": {
+        "fact": "food_supplement",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "intake.supplement_max_daily"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/6.3-acute-intake",
+      "section": "6",
+      "ref": "6.3",
+      "title": "Acute intake estimate",
+      "modality": "must",
+      "statement": "Estimate acute (single-eating-occasion) intake.",
+      "applies_when": {
+        "fact": "acute_concern",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "intake.acute"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/6-infants",
+      "section": "6",
+      "ref": "6",
+      "title": "Infants below 16 weeks",
+      "modality": "must",
+      "statement": "Address the specific considerations for foods intended for infants below 16 weeks of age, following the EFSA guidance of 2017.",
+      "applies_when": {
+        "fact": "infants",
+        "is": true
+      },
+      "depends_on": [
+        "EFSA Scientific Committee (2017): risk assessment of substances in food intended for infants below 16 weeks of age"
+      ]
+    },
+    {
+      "id": "nf/2024/req/7.2-adme-tier1",
+      "section": "7",
+      "ref": "7.2 (Fig. 1)",
+      "title": "ADME Tier I",
+      "modality": "must",
+      "statement": "Provide Tier I information on the fate of the novel food in the gastrointestinal tract (digestion, degradation, absorption potential), e.g. from in vitro digestion models, Caco-2 or gut-model systems (SHIME, M-ARCOL).",
+      "applies_when": {
+        "any": [
+          {
+            "fact": "qps",
+            "is": false
+          },
+          {
+            "fact": "concern_identified",
+            "is": true
+          },
+          {
+            "not": {
+              "fact": "category",
+              "in": [
+                "microorganism",
+                "cell_culture"
+              ]
+            }
+          }
+        ]
+      },
+      "satisfied_by": [
+        {
+          "data": "adme.tier1",
+          "method": "method:caco2"
+        },
+        {
+          "data": "adme.tier1",
+          "method": "method:gut-model"
+        }
+      ],
+      "activates": [
+        "nf/2024/req/7.2-adme-tier2"
+      ]
+    },
+    {
+      "id": "nf/2024/req/7.2-adme-tier2",
+      "section": "7",
+      "ref": "7.2 (Fig. 1)",
+      "title": "ADME Tier II",
+      "modality": "must",
+      "statement": "Investigate absorption, distribution, metabolism and excretion in vivo or with equivalent approaches.",
+      "applies_when": {
+        "any": [
+          {
+            "fact": "systemic_absorption",
+            "is": true
+          },
+          {
+            "fact": "metabolites_of_concern",
+            "is": true
+          }
+        ]
+      },
+      "satisfied_by": [
+        {
+          "data": "adme.tier2"
+        }
+      ],
+      "activates": [
+        "nf/2024/req/7.2-adme-tier3"
+      ]
+    },
+    {
+      "id": "nf/2024/req/7.2-adme-tier3",
+      "section": "7",
+      "ref": "7.2 (Fig. 1)",
+      "title": "ADME Tier III",
+      "modality": "must",
+      "statement": "Resolve the questions left open by Tier II with targeted studies (e.g. repeated-dose kinetics, accumulation).",
+      "applies_when": {
+        "fact": "adme_tier2_open",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "adme.tier3"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.1-qps-presumption",
+      "section": "8",
+      "ref": "8.1",
+      "title": "QPS presumption: show no other concern arises",
+      "modality": "must",
+      "statement": "For a novel food from a QPS taxonomic unit, toxicological studies are not required unless other concerns arise; show that the data on identity, production and composition raise no such concern.",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "category",
+            "in": [
+              "microorganism",
+              "cell_culture"
+            ]
+          },
+          {
+            "fact": "qps",
+            "is": true
+          }
+        ]
+      },
+      "judgement": [
+        "nf/2024/jn/qps-other-concerns"
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.3-genotox-tier1",
+      "section": "8",
+      "ref": "8.3 (Fig. 2)",
+      "title": "Genotoxicity, Tier I",
+      "modality": "must",
+      "statement": "Provide a bacterial reverse mutation test and an in vitro mammalian cell micronucleus test.",
+      "applies_when": {
+        "any": [
+          {
+            "fact": "qps",
+            "is": false
+          },
+          {
+            "fact": "concern_identified",
+            "is": true
+          },
+          {
+            "not": {
+              "fact": "category",
+              "in": [
+                "microorganism",
+                "cell_culture"
+              ]
+            }
+          }
+        ]
+      },
+      "waiver": {
+        "allowed": true,
+        "resolved_by": "nf/2024/jn/waiver-justification"
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.genotox.ames",
+          "method": "oecd:TG471"
+        },
+        {
+          "data": "tox.genotox.micronucleus_in_vitro",
+          "method": "oecd:TG487"
+        }
+      ],
+      "activates": [
+        "nf/2024/req/8.3-genotox-in-vivo",
+        "nf/2024/req/8.3-aneugenicity"
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.3-genotox-in-vivo",
+      "section": "8",
+      "ref": "8.3 (Fig. 2)",
+      "title": "Genotoxicity follow-up in vivo",
+      "modality": "must",
+      "statement": "Follow up a positive in vitro result with an appropriate in vivo test chosen for the endpoint that was positive.",
+      "applies_when": {
+        "fact": "genotox_in_vitro_positive",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.genotox.in_vivo"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.3-aneugenicity",
+      "section": "8",
+      "ref": "8.3",
+      "title": "Aneugenicity follow-up",
+      "modality": "must",
+      "statement": "Clarify whether a positive micronucleus result is due to an aneugenic or clastogenic mode of action.",
+      "applies_when": {
+        "fact": "micronucleus_positive",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.genotox.mode_of_action"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.4.1-subchronic",
+      "section": "8",
+      "ref": "8.4.1 (Fig. 2)",
+      "title": "90-day oral toxicity study (Tier I)",
+      "modality": "must",
+      "statement": "Provide a 90-day oral toxicity study in rodents. The reference point is a BMDL or NOAEL; the default uncertainty factor is 200 (100 for inter- and intra-species differences, × 2 for subchronic-to-chronic extrapolation).",
+      "applies_when": {
+        "all": [
+          {
+            "any": [
+              {
+                "fact": "qps",
+                "is": false
+              },
+              {
+                "fact": "concern_identified",
+                "is": true
+              },
+              {
+                "not": {
+                  "fact": "category",
+                  "in": [
+                    "microorganism",
+                    "cell_culture"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "fact": "hbgv_available",
+            "is": false
+          }
+        ]
+      },
+      "ambiguity": "The prose leaves open what exactly counts as 'toxicity unknown' versus 'adequate data exist'; encoded here as the single question on an existing health-based guidance value or adequate data.",
+      "waiver": {
+        "allowed": true,
+        "resolved_by": "nf/2024/jn/waiver-justification"
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.repeated_dose.subchronic",
+          "method": "oecd:TG408",
+          "model": "efsa:bmd"
+        }
+      ],
+      "parameters": {
+        "reference_point": [
+          "BMDL",
+          "NOAEL"
+        ],
+        "default_uncertainty_factor": 200
+      },
+      "judgement": [
+        "nf/2024/jn/human-relevance"
+      ],
+      "activates": [
+        "nf/2024/req/8.4.2-reproductive",
+        "nf/2024/req/8.4.3-chronic"
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.4.2-reproductive",
+      "section": "8",
+      "ref": "8.4.2",
+      "title": "Reproductive and developmental toxicity",
+      "modality": "must",
+      "statement": "Provide reproductive and developmental toxicity data (prenatal developmental toxicity and an extended one-generation reproductive toxicity study, or justified alternatives).",
+      "applies_when": {
+        "fact": "repro_endocrine_signal",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.reproductive.prenatal",
+          "method": "oecd:TG414"
+        },
+        {
+          "data": "tox.reproductive.eogrts",
+          "method": "oecd:TG443"
+        },
+        {
+          "data": "tox.reproductive.two_generation",
+          "method": "oecd:TG416"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/8.4.3-chronic",
+      "section": "8",
+      "ref": "8.4",
+      "title": "Chronic toxicity and carcinogenicity",
+      "modality": "must",
+      "statement": "Provide chronic toxicity and/or carcinogenicity data.",
+      "applies_when": {
+        "fact": "chronic_concern",
+        "is": true
+      },
+      "satisfied_by": [
+        {
+          "data": "tox.chronic",
+          "method": "oecd:TG451-453"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/8-ttc-minor-constituents",
+      "section": "8",
+      "ref": "8",
+      "title": "Minor constituents of unknown toxicity",
+      "modality": "may",
+      "statement": "For minor constituents or impurities without toxicological data, the Threshold of Toxicological Concern approach may be used where its conditions are met.",
+      "applies_when": {
+        "not": {
+          "fact": "category",
+          "is": "chemically_defined"
+        }
+      },
+      "depends_on": [
+        "EFSA Scientific Committee (2019): Threshold of Toxicological Concern (TTC)"
+      ],
+      "satisfied_by": [
+        {
+          "data": "tox.ttc",
+          "model": "efsa:ttc"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/9-nutrition",
+      "section": "9",
+      "ref": "9 (Fig. 3)",
+      "title": "Nutritional information",
+      "modality": "must",
+      "statement": "Show that consumption of the novel food is not nutritionally disadvantageous, including any antinutritional factors and the effect on intake of nutrients.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "satisfied_by": [
+        {
+          "data": "nutrition.assessment"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/9.4-protein-quality",
+      "section": "9",
+      "ref": "9.4 + Appendix C",
+      "title": "Protein quality (DIAAS)",
+      "modality": "must",
+      "statement": "Assess protein quality with the Digestible Indispensable Amino Acid Score, following Appendix C.",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "contains_protein",
+            "is": true
+          },
+          {
+            "fact": "protein_share_ar",
+            "gte": 15
+          }
+        ]
+      },
+      "ambiguity": "Is the 15 % share computed per proposed use or over the combined intake from all uses? Encoded here on the combined share entered in the profile.",
+      "satisfied_by": [
+        {
+          "data": "nutrition.protein_quality.diaas",
+          "model": "efsa:diaas"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/9-micronutrient-source",
+      "section": "9",
+      "ref": "9",
+      "title": "Source of micronutrients",
+      "modality": "must",
+      "statement": "Assess the novel food as a source of the vitamin or mineral (bioavailability of the nutrient from the source), following the EFSA guidance on micronutrient sources (2024).",
+      "applies_when": {
+        "fact": "micronutrient_source",
+        "is": true
+      },
+      "depends_on": [
+        "EFSA NDA Panel (2024): evaluation of sources of micronutrients"
+      ]
+    },
+    {
+      "id": "nf/2024/req/10-allergenicity",
+      "section": "10",
+      "ref": "10 (Fig. 4)",
+      "title": "Allergenic potential",
+      "modality": "must",
+      "statement": "Assess the allergenic potential of the novel food and of its source, including cross-reactivity with known allergens.",
+      "applies_when": {
+        "fact": "contains_protein",
+        "is": true
+      },
+      "depends_on": [
+        "EFSA GMO Panel (2021, 2022): allergenicity assessment"
+      ],
+      "satisfied_by": [
+        {
+          "data": "allergenicity.assessment"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/10.4.2-complex-mixture",
+      "section": "10",
+      "ref": "10.4.2 (Fig. 5)",
+      "title": "Allergenicity of a complex mixture: phylogeny first",
+      "modality": "must",
+      "statement": "For a protein-containing complex mixture, start with a phylogenetic analysis of the source against known allergenic organisms, then follow the tiered approach.",
+      "applies_when": {
+        "all": [
+          {
+            "fact": "contains_protein",
+            "is": true
+          },
+          {
+            "not": {
+              "fact": "category",
+              "is": "chemically_defined"
+            }
+          }
+        ]
+      },
+      "satisfied_by": [
+        {
+          "data": "allergenicity.phylogeny"
+        }
+      ],
+      "activates": [
+        "nf/2024/req/10-serum-ige"
+      ]
+    },
+    {
+      "id": "nf/2024/req/10-serum-ige",
+      "section": "10",
+      "ref": "10.4 (Fig. 5, Tier II)",
+      "title": "Serum IgE testing",
+      "modality": "must",
+      "statement": "Test IgE binding with sera from patients allergic to the matching allergen source.",
+      "applies_when": {
+        "fact": "allergen_sequence_match",
+        "is": true
+      },
+      "parameters": {
+        "sequence_identity_threshold_percent": 35,
+        "window_amino_acids": 80
+      },
+      "satisfied_by": [
+        {
+          "data": "allergenicity.serum_ige"
+        }
+      ]
+    },
+    {
+      "id": "nf/2024/req/11-integration",
+      "section": "11",
+      "ref": "11",
+      "title": "Integration of all evidence",
+      "modality": "must",
+      "statement": "Integrate all evidence: relate hazards to anticipated intake and target groups, and list the uncertainties.",
+      "applies_when": "always",
+      "reason": "Applies to every application.",
+      "judgement": [
+        "nf/2024/jn/integration"
+      ]
+    }
+  ],
+  "judgement_nodes": [
+    {
+      "id": "nf/2024/jn/waiver-justification",
+      "section": "gp",
+      "question": "Is the justification for not providing a study scientifically sufficient?",
+      "guidance": "Panel judgement. The applicant gives the argument and the evidence; the tool never decides."
+    },
+    {
+      "id": "nf/2024/jn/qps-other-concerns",
+      "section": "8",
+      "question": "Do the identity, production or composition data raise a concern that lifts the QPS presumption?",
+      "guidance": "Expert judgement on the whole dataset."
+    },
+    {
+      "id": "nf/2024/jn/human-relevance",
+      "section": "8",
+      "question": "Are the findings in the animal studies relevant to humans?",
+      "guidance": "Expert judgement, case by case, with the mode of action where known."
+    },
+    {
+      "id": "nf/2024/jn/integration",
+      "section": "11",
+      "question": "Taken together, is the novel food safe under the proposed conditions of use?",
+      "guidance": "Weight of evidence by the Panel. No rule computes it."
+    }
+  ],
+  "methods": {
+    "oecd:TG471": {
+      "label": "OECD TG 471 Bacterial reverse mutation test",
+      "version": "1997, corrected 2020"
+    },
+    "oecd:TG487": {
+      "label": "OECD TG 487 In vitro mammalian cell micronucleus test",
+      "version": "2016, updated 2023"
+    },
+    "oecd:TG408": {
+      "label": "OECD TG 408 Repeated dose 90-day oral toxicity study in rodents",
+      "version": "2018"
+    },
+    "oecd:TG414": {
+      "label": "OECD TG 414 Prenatal developmental toxicity study",
+      "version": "2018"
+    },
+    "oecd:TG416": {
+      "label": "OECD TG 416 Two-generation reproduction toxicity",
+      "version": "2001"
+    },
+    "oecd:TG443": {
+      "label": "OECD TG 443 Extended one-generation reproductive toxicity study",
+      "version": "2018"
+    },
+    "oecd:TG451-453": {
+      "label": "OECD TG 451 / 452 / 453 Carcinogenicity, chronic toxicity, combined",
+      "version": "2018"
+    },
+    "method:caco2": {
+      "label": "Caco-2 cell permeability assay",
+      "version": "not pinned"
+    },
+    "method:gut-model": {
+      "label": "Dynamic gut models (e.g. SHIME, M-ARCOL)",
+      "version": "not pinned"
+    }
+  },
+  "models": {
+    "efsa:faim": {
+      "label": "FAIM — Food Additives Intake Model (EFSA)",
+      "note": "Named only; not run by KEvidence."
+    },
+    "efsa:dietex": {
+      "label": "DietEx — Dietary exposure tool (EFSA)",
+      "note": "Named only; not run by KEvidence."
+    },
+    "efsa:bmd": {
+      "label": "Benchmark dose modelling (EFSA BMD approach)",
+      "note": "Named only; not run by KEvidence."
+    },
+    "efsa:ttc": {
+      "label": "Threshold of Toxicological Concern decision tree",
+      "note": "Named only; not run by KEvidence."
+    },
+    "efsa:diaas": {
+      "label": "DIAAS calculation (Appendix C)",
+      "note": "Named only; not run by KEvidence."
+    }
+  }
+}

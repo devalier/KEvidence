@@ -26,6 +26,7 @@ import characterisation as charmod
 import completeness as compmod
 import dossier_profile
 import docx_export
+import guidance_code as gcmod
 import limits
 import sanitisation as sanmod
 
@@ -3466,6 +3467,77 @@ def completeness_chat(query: str, workbench_context: dict) -> dict:
     except ai.AIError as e:
         return {"answer": str(e), "sources": [], "guidance_requirements": ids, "no_ai": isinstance(e, ai.AINotConfigured)}
     return {"answer": answer, "sources": [], "guidance_requirements": ids}
+
+
+# ---------------------------------------------------------------------------
+# Guidance as code (exploratory applicant module; NOT EFSA's guidance — see guidance_code.DISCLAIMER)
+# ---------------------------------------------------------------------------
+GUIDANCE_CODE_DIR = DATA_DIR / "guidance-code"
+GUIDANCE_RELEASES = gcmod.load_releases(GUIDANCE_CODE_DIR) if GUIDANCE_CODE_DIR.is_dir() else {}
+GC_EXPORT_FORMATS = ("md", "docx", "json")
+
+
+def _gc_release(release_id: str) -> dict:
+    rel = GUIDANCE_RELEASES.get(release_id)
+    if not rel:
+        raise HTTPException(404, "Unknown release")
+    return rel
+
+
+def _gc_facts(rel: dict, raw) -> dict:
+    try:
+        return gcmod.clean_facts(rel, raw)
+    except gcmod.FactsError as exc:
+        raise HTTPException(400, str(exc))
+
+
+@app.get("/api/guidance-code/releases")
+async def gc_releases():
+    return {"disclaimer": {"title": gcmod.DISCLAIMER_TITLE, "text": gcmod.DISCLAIMER},
+            "releases": [gcmod.release_meta(r) for r in GUIDANCE_RELEASES.values()]}
+
+
+@app.get("/api/guidance-code/releases/{release_id}")
+async def gc_release(release_id: str):
+    return gcmod.public_release(_gc_release(release_id))
+
+
+@app.post("/api/guidance-code/releases/{release_id}/evaluate")
+def gc_evaluate(release_id: str, body: dict):
+    """Applicable requirement set for a product profile (and any known study results). Deterministic; no AI."""
+    rel = _gc_release(release_id)
+    facts = _gc_facts(rel, body.get("facts"))
+    result = gcmod.evaluate(rel, facts)
+    accounts.log("guidance_code.evaluated", {"release": release_id, "facts": len(facts), **result["counts"]})
+    return result
+
+
+@app.post("/api/guidance-code/releases/{release_id}/export")
+def gc_export(release_id: str, body: dict):
+    """The whole rendering (scope=full) or the requirement set for a profile (scope=profile), as Markdown, Word or
+    JSON. Every format carries the disclaimer."""
+    rel = _gc_release(release_id)
+    fmt = str(body.get("format") or "md")
+    scope = str(body.get("scope") or "full")
+    if fmt not in GC_EXPORT_FORMATS or scope not in ("full", "profile"):
+        raise HTTPException(400, f"format must be one of {', '.join(GC_EXPORT_FORMATS)} and scope full or profile")
+    evaluation = gcmod.evaluate(rel, _gc_facts(rel, body.get("facts"))) if scope == "profile" else None
+    base = f"{rel['release']['id']}_{'requirement_set' if evaluation else 'guidance'}_NOT_EFSA"
+    accounts.log("guidance_code.exported", {"release": release_id, "format": fmt, "scope": scope})
+    if fmt == "json":
+        payload = evaluation if evaluation else gcmod.public_release(rel)
+        return Response(content=json.dumps(payload, ensure_ascii=False, indent=2), media_type="application/json",
+                        headers={"Content-Disposition": f'attachment; filename="{base}.json"'})
+    markdown = gcmod.to_markdown(rel, evaluation)
+    if fmt == "md":
+        return Response(content=markdown, media_type="text/markdown; charset=utf-8",
+                        headers={"Content-Disposition": f'attachment; filename="{base}.md"'})
+    content = docx_export.markdown_to_docx(
+        markdown, rel["release"]["title"],
+        header_text="NOT EFSA GUIDANCE · personal exploratory rendering · no guarantee · the EFSA Journal text is the only valid version",
+        subject="Exploratory guidance-as-code rendering, not produced or endorsed by EFSA")
+    return Response(content=content, media_type=docx_export.DOCX_MEDIA_TYPE,
+                    headers={"Content-Disposition": f'attachment; filename="{base}.docx"'})
 
 
 @app.get("/api/qps")
