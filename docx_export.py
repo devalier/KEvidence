@@ -229,7 +229,7 @@ def _add_table(doc: Any, rows: list[list[str]], notes: _Footnotes) -> None:
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
-def _configure(doc: Any, title: str, header_text: str) -> None:
+def _configure(doc: Any, title: str, header_text: str, subject: Optional[str] = None) -> None:
     sec = doc.sections[0]
     sec.orientation = WD_ORIENT.PORTRAIT
     sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
@@ -275,7 +275,7 @@ def _configure(doc: Any, title: str, header_text: str) -> None:
     cp = doc.core_properties
     cp.title = title
     cp.author = "KEvidence"
-    cp.subject = "Step 0 characterisation, draft for scientific-officer verification"
+    cp.subject = subject or "Step 0 characterisation, draft for scientific-officer verification"
     cp.created = _dt.datetime.now(_dt.timezone.utc).replace(tzinfo=None)
 
 
@@ -305,14 +305,15 @@ def check_shape(lines: list[str]) -> None:
         i += 1
 
 
-def markdown_to_docx(markdown: str, title: str = "Characterisation of the additive", header_text: Optional[str] = None) -> bytes:
+def markdown_to_docx(markdown: str, title: str = "Characterisation of the additive", header_text: Optional[str] = None,
+                     subject: Optional[str] = None) -> bytes:
     """Convert the step 0 Markdown to a .docx and return its bytes."""
     if len(markdown) > MAX_MARKDOWN_CHARS:
         raise ExportTooLarge("Markdown is too large to export")
     lines = markdown.replace("\r\n", "\n").split("\n")
     check_shape(lines)
     doc = Document()
-    _configure(doc, title, header_text or "KEvidence · draft for scientific-officer verification · may contain confidential dossier information")
+    _configure(doc, title, header_text or "KEvidence · draft for scientific-officer verification · may contain confidential dossier information", subject)
     notes = _Footnotes()
     i, n, first_h1 = 0, len(lines), True
     para: list[str] = []

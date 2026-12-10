@@ -311,6 +311,73 @@
   .chip.ok { background: rgba(74,222,128,.15); color: var(--success); } .chip.review, .chip.justified { background: rgba(129,140,248,.18); color: #c7d2fe; }
   .comp-table td { font-size: 12.5px; vertical-align: top; } .comp-table td.ev { color: var(--text2); font-size: 11.5px; word-break: break-word; }
   .pill-use { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; background: var(--accent); color: var(--bg); }
+  /* Top menu: modules */
+  .module-bar { display: flex; gap: 2px; background: var(--bg); border-bottom: 1px solid var(--surface2); padding: 0 16px; overflow-x: auto; }
+  .module-tab { background: transparent; border: none; border-bottom: 3px solid transparent; color: var(--text2); padding: 10px 14px 8px; cursor: pointer; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .module-tab small { font-weight: 400; font-size: 12px; color: var(--text2); margin-left: 4px; }
+  .module-tab:hover { color: var(--text); }
+  .module-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .module-tab[data-module="guidance"].active { color: #fecaca; border-bottom-color: var(--danger); }
+  .gc-pill { display: none; border: 1px solid rgba(248,113,113,.6); color: #fecaca; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  body.module-guidance .gc-pill { display: inline-block; }
+  body.module-guidance .domain-chip, body.module-guidance .status-pill { display: none; }
+  body.module-guidance .app-shell { display: none; }
+  .gc-shell { display: none; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100vh - 67px); }
+  body.module-guidance .gc-shell { display: grid; }
+  nav .gstep { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--text2); border-radius: var(--radius); cursor: pointer; font-size: 13px; line-height: 1.3; padding: 8px 10px; margin-bottom: 4px; display: flex; gap: 8px; align-items: flex-start; }
+  nav .gstep .num { flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--surface2); color: var(--text); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+  nav .gstep .num.blank { background: transparent; }
+  nav .gstep .lbl { display: block; color: var(--text); font-weight: 700; }
+  nav .gstep .lbl small { display: block; color: var(--text2); font-weight: 400; font-size: 11.5px; margin-top: 2px; }
+  nav .gstep.active { border-color: rgba(56,189,248,.55); background: rgba(56,189,248,.1); }
+  nav .gstep.active .num { background: var(--accent); color: var(--bg); }
+  .gc-tab { display: none; } .gc-tab.active { display: block; }
+  .gc-disclaimer { border: 2px solid var(--danger); background: rgba(248,113,113,.1); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; color: #fee2e2; }
+  .gc-disclaimer h2 { font-size: 22px; color: #fecaca; margin-bottom: 6px; letter-spacing: .01em; }
+  .gc-disclaimer p { font-size: 15px; line-height: 1.55; }
+  .gc-disclaimer .src { font-size: 13px; color: #fecaca; margin-top: 8px; }
+  .gc-disclaimer a { color: #fff; }
+  .gc-gate { position: fixed; inset: 0; z-index: 900; background: rgba(15,23,42,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .gc-gate-box { max-width: 680px; background: var(--surface); border: 2px solid var(--danger); border-radius: 16px; padding: 26px; }
+  .gc-gate-box h2 { font-size: 26px; color: #fecaca; margin-bottom: 12px; }
+  .gc-gate-box p { font-size: 15.5px; line-height: 1.6; margin-bottom: 10px; }
+  .gc-gate-box ul { margin: 0 0 14px 20px; line-height: 1.6; color: var(--text); }
+  .gc-q { background: var(--bg); border: 1px solid var(--surface2); border-radius: 10px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .gc-q .q-label { font-size: 14px; } .gc-q .q-help { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .gc-q .seg { display: inline-flex; border: 1px solid var(--surface3); border-radius: 9px; overflow: hidden; }
+  .gc-q .seg button { background: transparent; border: none; color: var(--text2); padding: 6px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .gc-q .seg button + button { border-left: 1px solid var(--surface3); }
+  .gc-q .seg button.on { background: var(--accent); color: var(--bg); }
+  .gc-q .seg button.on[data-v=""] { background: var(--surface2); color: var(--text); }
+  .gc-q select, .gc-q input { min-width: 260px; max-width: 420px; }
+  .gc-summary { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--surface2); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 14px; }
+  .gc-count { font-size: 13px; color: var(--text2); } .gc-count strong { font-size: 17px; margin-right: 3px; }
+  .gc-count.applies strong { color: var(--success); } .gc-count.conditional strong { color: var(--warning); } .gc-count.not_applicable strong { color: var(--text2); }
+  .gc-req { background: var(--bg); border: 1px solid var(--surface2); border-left: 4px solid var(--surface3); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .gc-req.applies { border-left-color: var(--success); } .gc-req.conditional { border-left-color: var(--warning); } .gc-req.not_applicable { opacity: .6; }
+  .gc-req h4 { font-size: 15px; margin-bottom: 4px; }
+  .gc-req .meta { font-size: 12px; color: var(--text2); margin-bottom: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .gc-req .meta code { background: var(--surface2); border-radius: 4px; padding: 1px 5px; font-size: 11.5px; color: var(--text); }
+  .gc-req p { font-size: 14px; line-height: 1.5; }
+  .gc-req ul { margin: 6px 0 0 18px; font-size: 12.5px; color: var(--text2); line-height: 1.55; }
+  .gc-req .why { font-size: 12.5px; color: var(--text2); margin-top: 6px; }
+  .gc-req .amb { font-size: 12.5px; color: var(--warning); margin-top: 6px; }
+  .mod { display: inline-block; border-radius: 6px; padding: 1px 7px; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+  .mod.must { background: rgba(248,113,113,.18); color: #fecaca; } .mod.should { background: rgba(251,191,36,.15); color: #fde68a; } .mod.may { background: var(--surface2); color: var(--text2); }
+  .st { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 800; }
+  .st.applies { background: rgba(74,222,128,.15); color: var(--success); } .st.conditional { background: rgba(251,191,36,.15); color: var(--warning); } .st.not_applicable { background: var(--surface2); color: var(--text2); }
+  .gc-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gc-filters button { background: var(--surface2); color: var(--text2); border: 1px solid transparent; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .gc-filters button.on { border-color: var(--accent); color: var(--accent); }
+  .gc-section-h { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 18px 0 8px; }
+  .gc-loop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .gc-loop .node { background: var(--bg); border: 1px solid var(--surface3); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+  .gc-loop .node.jn { border-color: rgba(129,140,248,.7); color: #c7d2fe; }
+  .gc-loop .arr { color: var(--text2); }
+  .gc-export-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 900px) { .gc-export-grid { grid-template-columns: 1fr; } .gc-q { grid-template-columns: 1fr; } .gc-q select, .gc-q input { min-width: 0; max-width: none; } }
+  @media (max-width: 1050px) { .gc-shell { grid-template-columns: 190px minmax(0, 1fr); } .module-tab small { display: none; } }
+  @media (max-width: 720px) { body.module-guidance .gc-shell { display: block; } .gc-shell nav { display: flex; overflow-x: auto; gap: 8px; } .gc-shell nav .nav-group { display: none; } nav .gstep { min-width: 180px; } }
 </style>
 </head>
 <body>
@@ -322,10 +389,15 @@
       <div class="subtitle">Open-source prototype workbench for food and feed safety risk assessment — from dossier to published opinion</div>
     </div>
   </div>
+  <span class="gc-pill" title="The applicant guidance module is a personal exploration, not EFSA's guidance">NOT EFSA GUIDANCE · exploration</span>
   <button class="domain-chip" id="domainChip" data-jump="problem" title="Change the domain in Mandate &amp; question">Domain: …</button>
   <div class="status-pill">Prototype • supports risk assessment, not risk-management decisions</div>
   <div class="account"><span id="accountEmail"></span><form method="post" id="logoutForm"><button class="ghost" type="submit">Sign out</button></form></div>
 </header>
+<div class="module-bar" role="navigation" aria-label="Modules">
+  <button class="module-tab active" data-module="assess" aria-pressed="true">Risk assessment <small>workbench for assessors</small></button>
+  <button class="module-tab" data-module="guidance" aria-pressed="false">Guidance for applicants <small>exploration · not EFSA</small></button>
+</div>
 
 <div class="app-shell">
   <nav aria-label="Assessment workflow">
@@ -786,6 +858,144 @@
     <div class="messages" id="messages"><div class="msg bot"><div class="msg-avatar">⚡</div><div class="msg-bubble">I am a contextual assistant for the Codex risk-assessment workflow. Start with problem formulation, then move through hazard identification, hazard characterisation, exposure assessment, and risk characterisation. Ask me to explain a pathway, distinguish hazard from risk, or draft opinion text.</div></div></div>
     <div class="assistant-input"><input id="assistantInput" placeholder="Ask about the current assessment..."><button id="assistantSend">Send</button></div>
   </aside>
+</div>
+
+<div class="gc-shell" id="gcShell">
+  <nav aria-label="Guidance for applicants">
+    <div class="nav-group">Guidance as code</div>
+    <button class="gstep active" data-gtab="gc-start"><span class="num blank">!</span><span class="lbl">Start here<small>What this is, and is not</small></span></button>
+    <div class="nav-group">Your product</div>
+    <button class="gstep" data-gtab="gc-profile"><span class="num">1</span><span class="lbl">Product profile<small>A few questions</small></span></button>
+    <button class="gstep" data-gtab="gc-set"><span class="num">2</span><span class="lbl">Requirement set<small id="gcNavSetSub">What applies, and why</small></span></button>
+    <button class="gstep" data-gtab="gc-export"><span class="num">3</span><span class="lbl">Export<small>Word, Markdown, JSON</small></span></button>
+    <div class="nav-group">The guidance</div>
+    <button class="gstep" data-gtab="gc-reader"><span class="num blank">≡</span><span class="lbl">Reader<small>Every requirement, filterable</small></span></button>
+    <button class="gstep" data-gtab="gc-model"><span class="num blank">◇</span><span class="lbl">Knowledge model<small>Rules, data, methods, judgement</small></span></button>
+    <button class="gstep" data-gtab="gc-api"><span class="num blank">{}</span><span class="lbl">API &amp; data<small>Machine-readable release</small></span></button>
+  </nav>
+  <main>
+    <div class="gc-disclaimer" role="note" aria-label="Disclaimer">
+      <h2>This is not EFSA's guidance</h2>
+      <p id="gcDisclaimerText">This digital version was not produced, reviewed or endorsed by EFSA, the European Commission or any other EU body. It is a personal exploration, by one citizen, of what digital public services in the Union could look like. The requirements are the author's own paraphrase and can be wrong, incomplete or out of date. Nothing here is guaranteed. Do not use it to plan studies, prepare a dossier or decide anything. The only valid text is the guidance published by EFSA in the EFSA Journal. This is shared only to explore the idea.</p>
+      <p class="src" id="gcDisclaimerSrc"></p>
+    </div>
+
+    <section id="gc-start" class="gc-tab active">
+      <div class="panel">
+        <h2>Guidance as code — an exploration</h2>
+        <p class="help">A scientific guidance document already contains a data model, a decision procedure and a catalogue of methods. The PDF ships them as sentences and flowcharts, so every applicant re-implements the procedure by hand and every assessor re-checks it by hand. This module tries the other way round: the guidance as one structured, versioned source, from which a reader, a requirement navigator and the exported documents are all generated.</p>
+        <h3>How it works</h3>
+        <div class="manual-steps">
+          <div class="manual-step"><strong>Describe the product</strong><span class="muted">About ten questions: category, source organism, QPS status, protein, uses, population. Optionally, study results you already have.</span></div>
+          <div class="manual-step"><strong>Read the requirement set</strong><span class="muted">What applies and why; what is conditional on answers or on study results still to come (the tiers); which questions stay with experts.</span></div>
+          <div class="manual-step"><strong>Export it</strong><span class="muted">Word, Markdown or JSON. Every export carries the disclaimer above, at the top and at the end.</span></div>
+        </div>
+        <h3>The release</h3>
+        <div id="gcReleaseCard" class="muted">Loading…</div>
+        <h3>What is formalised, and what is not</h3>
+        <p class="help">Identity, composition, tier triggers and thresholds are deterministic: they are encoded as conditions and evaluated. Weight of evidence, human relevance, waivers and the final integration are expert judgement: they appear as <span class="badge" style="color:#c7d2fe">judgement nodes</span>, with the question, and are never answered by the tool. Unanswered questions are not guessed: a requirement they decide is shown as <span class="st conditional">conditional</span>, with what would decide it.</p>
+        <div class="actions"><button class="primary" data-gjump="gc-profile">Describe a product →</button><button class="secondary" id="gcExampleBtn">Try the worked example (fungal biomass protein)</button><button class="ghost" data-gjump="gc-reader">Read the whole guidance</button></div>
+      </div>
+    </section>
+
+    <section id="gc-profile" class="gc-tab">
+      <div class="gc-summary" id="gcSummary"></div>
+      <div class="panel">
+        <h2>1 · Product profile</h2>
+        <p class="help">Answer what you know. Leave the rest <em>not answered</em>: requirements that depend on it stay conditional instead of being guessed. Questions that do not apply to your answers so far are hidden. Nothing is stored on the server; the profile stays in this browser tab.</p>
+        <div id="gcProfileQs"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Study results you already have (optional)</h3>
+        <p class="help">The guidance is tiered: some results add requirements (ADME Tier II after systemic absorption, an in vivo follow-up after a positive in vitro test). Answer these to see the set grow; leave them unanswered to see them as conditional.</p>
+        <div id="gcResultQs"></div>
+      </div>
+      <div class="actions"><button class="primary" data-gjump="gc-set">See the requirement set →</button><button class="ghost" id="gcResetBtn">Clear all answers</button></div>
+    </section>
+
+    <section id="gc-set" class="gc-tab">
+      <div class="gc-summary" id="gcSetSummary"></div>
+      <div class="panel">
+        <h2>2 · Requirement set</h2>
+        <p class="help">Generated from the release for the profile you gave. Each requirement shows its identifier, the section of the guidance it comes from, its modality (<span class="mod must">MUST</span> <span class="mod should">SHOULD</span> <span class="mod may">MAY</span>), why it applies and what satisfies it. Ambiguities found while encoding the prose are flagged in yellow.</p>
+        <div class="gc-filters" id="gcSetFilters"></div>
+        <div id="gcSetList" style="margin-top:12px"></div>
+        <div id="gcSetJudgement"></div>
+        <div class="actions"><button class="primary" data-gjump="gc-export">Export this set →</button><button class="ghost" data-gjump="gc-profile">← Change the profile</button></div>
+      </div>
+    </section>
+
+    <section id="gc-export" class="gc-tab">
+      <div class="panel">
+        <h2>3 · Export</h2>
+        <p class="help">Exports are generated from the same release as the screen. Each one starts and ends with the disclaimer, and the Word version also carries it in the page header. File names end in <code>_NOT_EFSA</code>.</p>
+        <h3>What to export</h3>
+        <div class="check-row" id="gcScope">
+          <label><input type="radio" name="gcScope" value="profile" checked> The requirement set for my profile</label>
+          <label><input type="radio" name="gcScope" value="full"> The whole guidance rendering</label>
+        </div>
+        <div class="gc-export-grid" style="margin-top:10px">
+          <div class="path-card"><h3 style="margin-top:0">Word (.docx)</h3><p class="muted">To read, annotate and share.</p><div class="actions"><button class="primary" data-gexport="docx">Download Word</button></div></div>
+          <div class="path-card"><h3 style="margin-top:0">Markdown</h3><p class="muted">Plain text, diffable, for version control.</p><div class="actions"><button class="secondary" data-gexport="md">Download Markdown</button></div></div>
+          <div class="path-card"><h3 style="margin-top:0">JSON</h3><p class="muted">The structured release or evaluation, for tools.</p><div class="actions"><button class="secondary" data-gexport="json">Download JSON</button></div></div>
+        </div>
+        <p class="muted" id="gcExportStatus" style="margin-top:10px"></p>
+        <h3>Preview</h3>
+        <div class="md-view" id="gcExportPreview"><span class="muted">Choose what to export.</span></div>
+      </div>
+    </section>
+
+    <section id="gc-reader" class="gc-tab">
+      <div class="panel">
+        <h2>Reader</h2>
+        <p class="help">Every requirement of the release, with the condition under which it applies. Filter by section or modality, or search.</p>
+        <div class="grid-3">
+          <div><label for="gcReaderSearch">Search</label><input id="gcReaderSearch" placeholder="e.g. DIAAS, TG 408, viable cells"></div>
+          <div><label for="gcReaderSection">Section</label><select id="gcReaderSection"><option value="">All sections</option></select></div>
+          <div><label for="gcReaderModality">Modality</label><select id="gcReaderModality"><option value="">Any</option><option value="must">Must</option><option value="should">Should</option><option value="may">May</option></select></div>
+        </div>
+        <div id="gcReaderList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="gc-model" class="gc-tab">
+      <div class="panel">
+        <h2>Knowledge model</h2>
+        <p class="help">The guidance as a typed graph. A requirement asks for a data element; a method produces it; a model consumes it; the result is a fact that a condition reads; the condition activates the next requirement. That loop is what the tiers are. Judgement nodes receive evidence and return no automatic decision.</p>
+        <div class="gc-loop"><span class="node">Requirement</span><span class="arr">→</span><span class="node">Data element</span><span class="arr">→</span><span class="node">Method</span><span class="arr">→</span><span class="node">Model</span><span class="arr">→</span><span class="node">Result (fact)</span><span class="arr">→</span><span class="node">Condition</span><span class="arr">↺ Requirement</span><span class="arr" style="margin-left:14px">⇢</span><span class="node jn">Judgement node</span></div>
+        <div id="gcModelBody"></div>
+      </div>
+    </section>
+
+    <section id="gc-api" class="gc-tab">
+      <div class="panel">
+        <h2>API &amp; data</h2>
+        <p class="help">The same release, for tools. Same sign-in as the rest of KEvidence. Every response carries the disclaimer.</p>
+        <table class="sample-table"><thead><tr><th>Call</th><th>Returns</th></tr></thead><tbody id="gcApiRows"></tbody></table>
+        <h3>Condition language</h3>
+        <p class="help">Conditions are JSON, evaluated without <code>eval</code>, in three-valued logic (true / false / unknown): <code>"always"</code>, <code>{"all": [...]}</code>, <code>{"any": [...]}</code>, <code>{"not": …}</code>, <code>{"fact": id, "is": value}</code>, <code>{"fact": id, "in": [...]}</code>, <code>{"fact": id, "gte": number}</code> (also <code>gt</code>, <code>lte</code>, <code>lt</code>). A release whose references do not resolve is refused at start-up.</p>
+        <div class="actions"><button class="secondary" id="gcDownloadRelease">Download the release (JSON)</button></div>
+      </div>
+    </section>
+    <footer class="muted" style="font-size:12px;padding:14px 4px;border-top:1px solid var(--surface2);margin-top:12px">
+      Not EFSA's guidance: a personal, exploratory rendering with no guarantee of any kind. The only valid text is the one EFSA publishes in the EFSA Journal. KEvidence is free software under the <a href="https://github.com/devalier/KEvidence/blob/main/LICENSE" target="_blank" rel="noopener" style="color:var(--accent)">GNU AGPL v3</a>.
+    </footer>
+  </main>
+</div>
+
+<div class="gc-gate" id="gcGate" hidden role="dialog" aria-modal="true" aria-labelledby="gcGateTitle">
+  <div class="gc-gate-box">
+    <h2 id="gcGateTitle">Before you go on: this is not EFSA's guidance</h2>
+    <p>This part of KEvidence turns a published EFSA guidance into something you can query and export. <strong>EFSA did not make it, has not checked it and does not stand behind it.</strong> Nor does the European Commission or any other EU body.</p>
+    <ul>
+      <li>It is one citizen's exploration of what digital public services in the Union could look like.</li>
+      <li>The requirements are paraphrased by the author. They can be wrong, incomplete or out of date.</li>
+      <li>Nothing is guaranteed. Do not use it to plan studies, prepare or submit a dossier, or decide anything.</li>
+      <li>The only valid text is EFSA's own, in the EFSA Journal.</li>
+    </ul>
+    <p class="muted">It is shared only so people can look at the idea, try it and argue about it.</p>
+    <div class="actions"><button class="primary" id="gcGateOk">I understand — show me the exploration</button><button class="ghost" id="gcGateBack">Back to the risk assessment workbench</button></div>
+  </div>
 </div>
 
 <script>
@@ -2098,6 +2308,321 @@ $('compRunBtn').addEventListener('click', runCompleteness);
 loadCompletenessRules();
 loadDomains().then(() => { if (state.domainInfo?.[state.domain]?.grounded) loadCharacterisationGuidance(); loadSanitisationRules(); });
 updateContext();
+// ---------------------------------------------------------------------------
+// Guidance for applicants — "guidance as code" (exploratory module, NOT EFSA's guidance)
+// A second module next to the risk-assessment workbench, chosen in the top menu. Everything shown here is
+// generated from one release file on the server (data/guidance-code/); evaluation is deterministic, no AI.
+// ---------------------------------------------------------------------------
+const GC_ACK_KEY = 'kevidence.guidanceCode.ack.v1';
+const GC_FACTS_KEY = 'kevidence.guidanceCode.facts';
+const GC_STATUS = { applies: 'Applies', conditional: 'Conditional', not_applicable: 'Not applicable' };
+const GC_EXAMPLE = { category: 'microorganism', is_biomass: true, qps: false, nano: false, contains_protein: true, protein_share_ar: 20,
+  food_supplement: false, infants: false, micronutrient_source: false, hbgv_available: false };
+const gc = { rid: '', release: null, blank: null, evaluation: null, facts: {}, tab: 'gc-start', filter: 'live', loading: null, evalTimer: null, evalSeq: 0 };
+try { gc.facts = JSON.parse(sessionStorage.getItem(GC_FACTS_KEY) || '{}') || {}; } catch (e) { gc.facts = {}; }
+
+function gcAcknowledged() { try { return localStorage.getItem(GC_ACK_KEY) === '1'; } catch (e) { return false; } }
+function gcSaveFacts() { try { sessionStorage.setItem(GC_FACTS_KEY, JSON.stringify(gc.facts)); } catch (e) {} }
+function gcSetHash() {
+  const url = window.location.pathname + window.location.search + (document.body.classList.contains('module-guidance') ? `#guidance/${gc.tab}` : '');
+  history.replaceState(null, '', url);
+}
+function setModule(mod, tab) {
+  const guidance = mod === 'guidance';
+  document.body.classList.toggle('module-guidance', guidance);
+  document.querySelectorAll('.module-tab').forEach(b => { const on = b.dataset.module === mod; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+  if (guidance) {
+    if (!gcAcknowledged()) { $('gcGate').hidden = false; $('gcGateOk').focus(); }
+    showGTab(tab || gc.tab);
+    gcEnsureLoaded();
+  }
+  gcSetHash();
+  window.scrollTo(0, 0);
+}
+function showGTab(tabId) {
+  if (!$(tabId)) tabId = 'gc-start';
+  gc.tab = tabId;
+  document.querySelectorAll('.gstep').forEach(s => s.classList.toggle('active', s.dataset.gtab === tabId));
+  document.querySelectorAll('.gc-tab').forEach(t => t.classList.toggle('active', t.id === tabId));
+  if (tabId === 'gc-export') gcExportPreview();
+  gcSetHash();
+}
+async function gcEnsureLoaded() {
+  if (!gc.loading) {
+    gc.loading = (async () => {
+      const list = await (await fetch(`${API_BASE}/guidance-code/releases`)).json();
+      const meta = list.releases?.[0];
+      if (!meta) throw new Error('No release bundled');
+      gc.rid = meta.id;
+      gc.release = await (await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}`)).json();
+      gc.blank = await gcPostEvaluate({});
+      const known = new Set(gc.release.facts.map(f => f.id));
+      Object.keys(gc.facts).forEach(k => { if (!known.has(k)) delete gc.facts[k]; });
+      gcRenderStatic();
+      gcRenderQuestions();
+      await gcEvaluate();
+    })().catch(err => {
+      gc.loading = null;
+      $('gcReleaseCard').innerHTML = `<span class="sani-check-ko">Could not load the guidance release: ${escapeHtml(err.message || err)}</span>`;
+    });
+  }
+  return gc.loading;
+}
+async function gcPostEvaluate(facts) {
+  const res = await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}/evaluate`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ facts }) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+  return data;
+}
+
+// Three-valued evaluation of ask_when, mirroring guidance_code.evaluate_condition (only used to show or hide questions).
+function gcCond(c, facts) {
+  if (c === undefined || c === 'always') return true;
+  const tri = (vals, all) => all ? (vals.includes(false) ? false : vals.includes(null) ? null : true) : (vals.includes(true) ? true : vals.includes(null) ? null : false);
+  if (c.all) return tri(c.all.map(x => gcCond(x, facts)), true);
+  if (c.any) return tri(c.any.map(x => gcCond(x, facts)), false);
+  if (c.not) { const v = gcCond(c.not, facts); return v === null ? null : !v; }
+  if (!(c.fact in facts)) return null;
+  const v = facts[c.fact];
+  if ('is' in c) return v === c.is;
+  if ('in' in c) return c.in.includes(v);
+  if ('gte' in c) return v >= c.gte;
+  if ('gt' in c) return v > c.gt;
+  if ('lte' in c) return v <= c.lte;
+  return v < c.lt;
+}
+function gcVisible(f) { return gcCond(f.ask_when, gc.facts) !== false; }
+function gcPruneHidden() {
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const f of gc.release.facts) if (f.id in gc.facts && !gcVisible(f)) { delete gc.facts[f.id]; changed = true; }
+  }
+}
+function gcQuestionHtml(f) {
+  const v = gc.facts[f.id];
+  let ctrl;
+  if (f.type === 'bool') {
+    ctrl = `<div class="seg" role="group" aria-label="${escapeHtml(f.short || f.label)}">${[['true', 'Yes'], ['false', 'No'], ['', 'Not answered']].map(([val, l]) =>
+      `<button type="button" data-fact="${escapeHtml(f.id)}" data-v="${val}" class="${String(v ?? '') === val ? 'on' : ''}" aria-pressed="${String(v ?? '') === val}">${l}</button>`).join('')}</div>`;
+  } else if (f.type === 'enum') {
+    ctrl = `<select data-fact="${escapeHtml(f.id)}" aria-label="${escapeHtml(f.label)}"><option value="">Not answered</option>${f.options.map(o =>
+      `<option value="${escapeHtml(o.value)}"${v === o.value ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('')}</select>`;
+  } else {
+    ctrl = `<input type="number" step="any" data-fact="${escapeHtml(f.id)}" aria-label="${escapeHtml(f.label)}" min="${f.min ?? ''}" max="${f.max ?? ''}" placeholder="Not answered${f.unit ? ` (${escapeHtml(f.unit)})` : ''}" value="${v ?? ''}">`;
+  }
+  return `<div class="gc-q" data-q="${escapeHtml(f.id)}"${gcVisible(f) ? '' : ' hidden'}><div><div class="q-label">${escapeHtml(f.label)}</div>${f.help ? `<div class="q-help">${escapeHtml(f.help)}</div>` : ''}</div>${ctrl}</div>`;
+}
+function gcRenderQuestions() {
+  const facts = gc.release.facts;
+  $('gcProfileQs').innerHTML = facts.filter(f => f.kind === 'profile').map(gcQuestionHtml).join('');
+  $('gcResultQs').innerHTML = facts.filter(f => f.kind === 'result').map(gcQuestionHtml).join('');
+}
+function gcSetFact(id, value) {
+  if (value === '' || value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value))) delete gc.facts[id];
+  else gc.facts[id] = value;
+  gcPruneHidden();
+  gcSaveFacts();
+  gc.release.facts.forEach(f => {
+    const row = document.querySelector(`.gc-q[data-q="${CSS.escape(f.id)}"]`);
+    if (row) row.hidden = !gcVisible(f);
+  });
+  document.querySelectorAll('.gc-q .seg button').forEach(b => {
+    const on = String(gc.facts[b.dataset.fact] ?? '') === b.dataset.v;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+  });
+  clearTimeout(gc.evalTimer);
+  gc.evalTimer = setTimeout(gcEvaluate, 150);
+}
+async function gcEvaluate() {
+  const seq = ++gc.evalSeq;
+  try {
+    const ev = await gcPostEvaluate(gc.facts);
+    if (seq !== gc.evalSeq) return;
+    gc.evaluation = ev;
+    gcRenderSet();
+  } catch (err) {
+    $('gcSetList').innerHTML = `<span class="sani-check-ko">${escapeHtml(err.message || err)}</span>`;
+  }
+}
+function gcSummaryHtml(ev) {
+  const c = ev.counts;
+  const answered = Object.keys(ev.facts).length;
+  return ['applies', 'conditional', 'not_applicable'].map(s => `<span class="gc-count ${s}"><strong>${c[s]}</strong>${GC_STATUS[s].toLowerCase()}</span>`).join('')
+    + `<span class="gc-count">${answered} answer(s) · ${ev.unanswered_facts.length} open question(s)</span>`
+    + `<span style="flex:1"></span><span class="gc-count">release <code>${escapeHtml(ev.release.id)}</code> v${escapeHtml(ev.release.version)}</span>`;
+}
+function gcTitle(id) { return gc.release.requirements.find(r => r.id === id)?.title || id; }
+function gcReqCard(r, showStatus) {
+  const bits = [];
+  (r.satisfied_by || []).forEach(s => {
+    const parts = [s.data ? `data <code>${escapeHtml(s.data)}</code>` : ''];
+    if (s.method) parts.push(`method ${escapeHtml(s.method.label)}${s.method.version ? ` (${escapeHtml(s.method.version)})` : ''}`);
+    if (s.model) parts.push(`model ${escapeHtml(s.model.label)}`);
+    bits.push(`Satisfied by: ${parts.filter(Boolean).join(', ')}`);
+  });
+  Object.entries(r.parameters || {}).forEach(([k, v]) => bits.push(`Parameter <code>${escapeHtml(k)}</code>: ${escapeHtml(Array.isArray(v) ? v.join(', ') : v)}`));
+  (r.activated_by || []).forEach(id => bits.push(`Activated by: ${escapeHtml(gcTitle(id))} <code>${escapeHtml(id)}</code>`));
+  (r.activates || []).forEach(id => bits.push(`Can activate: ${escapeHtml(gcTitle(id))} <code>${escapeHtml(id)}</code>`));
+  (r.depends_on || []).forEach(d => bits.push(`Depends on: ${escapeHtml(d)}`));
+  if (r.waiver?.allowed) bits.push('Waiver possible — decided by expert judgement, never by this tool');
+  const jn = (r.judgement || []).map(id => gc.release.judgement_nodes.find(j => j.id === id)).filter(Boolean);
+  jn.forEach(j => bits.push(`<span style="color:#c7d2fe">Expert judgement:</span> ${escapeHtml(j.question)}`));
+  const pending = showStatus && r.pending_facts?.length
+    ? `<div class="why">Decided by: ${r.pending_facts.map(p => `<a href="#" data-gfact="${escapeHtml(p.id)}" style="color:var(--accent)">${escapeHtml(p.label)}</a> <span class="badge">${p.kind === 'result' ? 'study result' : 'profile'}</span>`).join(' ')}</div>` : '';
+  return `<div class="gc-req ${showStatus ? r.status : ''}" id="gcreq-${escapeHtml(r.id.replace(/[^A-Za-z0-9_-]/g, '_'))}">
+    <div class="meta"><span class="mod ${r.modality}">${r.modality.toUpperCase()}</span>${showStatus ? `<span class="st ${r.status}">${GC_STATUS[r.status]}</span>` : ''}<code>${escapeHtml(r.id)}</code><span>§ ${escapeHtml(r.ref)}</span></div>
+    <h4>${escapeHtml(r.title)}</h4>
+    <p>${escapeHtml(r.statement)}</p>
+    <div class="why">${escapeHtml(r.reason)}</div>${pending}
+    ${bits.length ? `<ul>${bits.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+    ${r.ambiguity ? `<div class="amb">⚠ Ambiguity found while encoding: ${escapeHtml(r.ambiguity)}</div>` : ''}
+  </div>`;
+}
+function gcGrouped(reqs, showStatus) {
+  const sections = gc.release.sections;
+  return sections.map(s => {
+    const items = reqs.filter(r => r.section === s.id);
+    if (!items.length) return '';
+    return `<div class="gc-section-h">${s.number === 'GP' ? '' : `${escapeHtml(s.number)} · `}${escapeHtml(s.title)}</div>${items.map(r => gcReqCard(r, showStatus)).join('')}`;
+  }).join('');
+}
+function gcRenderSet() {
+  const ev = gc.evaluation;
+  if (!ev) return;
+  const summary = gcSummaryHtml(ev);
+  $('gcSummary').innerHTML = summary;
+  $('gcSetSummary').innerHTML = summary;
+  $('gcNavSetSub').textContent = `${ev.counts.applies} apply · ${ev.counts.conditional} conditional`;
+  const filters = [['live', 'Applies + conditional'], ['applies', 'Applies'], ['conditional', 'Conditional'], ['not_applicable', 'Not applicable'], ['all', 'All']];
+  $('gcSetFilters').innerHTML = filters.map(([k, l]) => `<button type="button" data-gfilter="${k}" class="${gc.filter === k ? 'on' : ''}">${l}</button>`).join('');
+  const reqs = ev.requirements.filter(r => gc.filter === 'all' || (gc.filter === 'live' ? r.status !== 'not_applicable' : r.status === gc.filter));
+  $('gcSetList').innerHTML = reqs.length ? gcGrouped(reqs, true) : '<p class="muted">Nothing in this filter.</p>';
+  $('gcSetJudgement').innerHTML = ev.judgement_nodes.length ? `<div class="gc-section-h">Expert judgement — never automated</div><ul class="clean">${ev.judgement_nodes.map(j =>
+    `<li><strong>${escapeHtml(j.question)}</strong> <code>${escapeHtml(j.id)}</code><br>${escapeHtml(j.guidance || '')}</li>`).join('')}</ul>` : '';
+  if (gc.tab === 'gc-export') gcExportPreview();
+}
+function gcRenderReader() {
+  if (!gc.blank) return;
+  const q = $('gcReaderSearch').value.trim().toLowerCase();
+  const sec = $('gcReaderSection').value, mod = $('gcReaderModality').value;
+  const reqs = gc.blank.requirements.filter(r => (!sec || r.section === sec) && (!mod || r.modality === mod)
+    && (!q || JSON.stringify([r.id, r.title, r.statement, r.ref, r.reason, r.satisfied_by, r.parameters, r.ambiguity]).toLowerCase().includes(q)));
+  $('gcReaderList').innerHTML = reqs.length ? gcGrouped(reqs, false) : '<p class="muted">No requirement matches.</p>';
+}
+function gcRenderStatic() {
+  const rel = gc.release, meta = rel.release;
+  const src = meta.source;
+  $('gcDisclaimerText').textContent = rel.disclaimer.text;
+  $('gcDisclaimerSrc').innerHTML = `The valid text: ${escapeHtml(src.citation)} <a href="${escapeHtml(safeUrl(src.url))}" target="_blank" rel="noopener">doi:${escapeHtml(src.doi)}</a>`;
+  const mods = ['must', 'should', 'may'].map(m => `${rel.requirements.filter(r => r.modality === m).length} ${m}`).join(' · ');
+  $('gcReleaseCard').innerHTML = `<div class="card"><div class="card-title">${escapeHtml(meta.title)}</div>
+    <div class="muted">Release <code>${escapeHtml(meta.id)}</code> version <code>${escapeHtml(meta.version)}</code> · ${rel.requirements.length} requirements (${mods}) · ${rel.judgement_nodes.length} judgement nodes · ${rel.facts.length} questions</div>
+    <div class="muted" style="margin-top:6px">Rendering of: ${escapeHtml(src.citation)} <a href="${escapeHtml(safeUrl(src.url))}" target="_blank" rel="noopener" style="color:var(--accent)">doi:${escapeHtml(src.doi)}</a></div>
+    <div class="warning-box">Text status: <strong>${escapeHtml(meta.text_status)}</strong>. ${escapeHtml(meta.text_status_note || '')}</div></div>`;
+  $('gcReaderSection').innerHTML = '<option value="">All sections</option>' + rel.sections.map(s => `<option value="${escapeHtml(s.id)}">${s.number === 'GP' ? '' : `${escapeHtml(s.number)} · `}${escapeHtml(s.title)}</option>`).join('');
+  gcRenderReader();
+  const conds = rel.requirements.filter(r => r.applies_when && r.applies_when !== 'always').length;
+  const prof = rel.facts.filter(f => f.kind === 'profile').length;
+  const ambiguous = rel.requirements.filter(r => r.ambiguity);
+  const row = (a, b, c) => `<tr><td><strong>${a}</strong></td><td>${b}</td><td>${c}</td></tr>`;
+  $('gcModelBody').innerHTML = `<table class="sample-table"><thead><tr><th>Entity</th><th>Holds</th><th>In this release</th></tr></thead><tbody>
+      ${row('Requirement', 'ID, section, modality (must / should / may), statement, the condition it applies under', `${rel.requirements.length} (${mods})`)}
+      ${row('Condition', 'Three-valued expression over the profile and study results', `${conds} conditional, ${rel.requirements.length - conds} always`)}
+      ${row('Fact', 'A question: about the product (profile) or a study outcome (result)', `${prof} profile, ${rel.facts.length - prof} result`)}
+      ${row('Data element', 'What the applicant delivers, by path', `${new Set(rel.requirements.flatMap(r => (r.satisfied_by || []).map(s => s.data))).size} distinct`)}
+      ${row('Method', 'Test guideline or assay, with version', `${Object.keys(rel.methods).length}`)}
+      ${row('Model', 'Tool that consumes the data (named only; not run here)', `${Object.keys(rel.models).length}`)}
+      ${row('Judgement node', 'A question only experts answer', `${rel.judgement_nodes.length}`)}
+    </tbody></table>
+    <h3>Methods</h3><table class="sample-table"><thead><tr><th>ID</th><th>Method</th><th>Version</th></tr></thead><tbody>${Object.entries(rel.methods).map(([id, m]) => `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(m.label)}</td><td>${escapeHtml(m.version || '')}</td></tr>`).join('')}</tbody></table>
+    <h3>Models</h3><table class="sample-table"><thead><tr><th>ID</th><th>Model</th><th>Note</th></tr></thead><tbody>${Object.entries(rel.models).map(([id, m]) => `<tr><td><code>${escapeHtml(id)}</code></td><td>${escapeHtml(m.label)}</td><td>${escapeHtml(m.note || '')}</td></tr>`).join('')}</tbody></table>
+    <h3>Judgement nodes</h3><ul class="clean">${rel.judgement_nodes.map(j => `<li><strong>${escapeHtml(j.question)}</strong> <code>${escapeHtml(j.id)}</code> — ${escapeHtml(j.guidance || '')}</li>`).join('')}</ul>
+    <h3>Questions the encoding raised</h3><p class="help">Writing the prose as conditions forces decisions the text leaves open. Each one is an ambiguity in the guidance, not only in the code.</p>
+    <ul class="clean">${ambiguous.map(r => `<li><strong>${escapeHtml(r.title)}</strong> <code>${escapeHtml(r.id)}</code> — ${escapeHtml(r.ambiguity)}</li>`).join('') || '<li>None recorded.</li>'}</ul>
+    <h3>Legal basis and related guidance</h3><ul class="clean">${[...meta.legal_basis, ...meta.related_guidance].map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+  const base = `${API_BASE}/guidance-code`;
+  const api = [
+    ['GET', `${base}/releases`, 'Releases, with version and source'],
+    ['GET', `${base}/releases/${gc.rid}`, 'The whole release: facts, requirements, conditions, methods, models, judgement nodes'],
+    ['POST', `${base}/releases/${gc.rid}/evaluate`, 'Body <code>{"facts": {…}}</code> → applicable set, reasons, conditional requirements and what decides them, judgement nodes'],
+    ['POST', `${base}/releases/${gc.rid}/export`, 'Body <code>{"format": "docx" | "md" | "json", "scope": "full" | "profile", "facts": {…}}</code> → file'],
+  ];
+  $('gcApiRows').innerHTML = api.map(([m, p, d]) => `<tr><td><code>${m} ${escapeHtml(p)}</code></td><td>${d}</td></tr>`).join('');
+}
+function gcScope() { return document.querySelector('input[name="gcScope"]:checked')?.value || 'profile'; }
+async function gcExportFetch(format) {
+  const res = await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}/export`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ format, scope: gcScope(), facts: gc.facts }) });
+  if (!res.ok) { let msg = `HTTP ${res.status}`; try { msg = (await res.json()).detail || msg; } catch (e) {} throw new Error(msg); }
+  const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/)?.[1] || `guidance_NOT_EFSA.${format}`;
+  return { blob: await res.blob(), name };
+}
+async function gcExport(format) {
+  $('gcExportStatus').textContent = 'Preparing…';
+  try {
+    const { blob, name } = await gcExportFetch(format);
+    downloadBlob(blob, name);
+    $('gcExportStatus').textContent = `Downloaded ${name}.`;
+  } catch (err) {
+    $('gcExportStatus').textContent = `Export failed: ${err.message || err}`;
+  }
+}
+async function gcExportPreview() {
+  if (!gc.rid) return;
+  try {
+    const { blob } = await gcExportFetch('md');
+    $('gcExportPreview').innerHTML = renderMarkdown((await blob.text()).replace(/\\([\\`*_{}\[\]()#+\-.!|<>])/g, '$1'));
+  } catch (err) {
+    $('gcExportPreview').innerHTML = `<span class="sani-check-ko">${escapeHtml(err.message || err)}</span>`;
+  }
+}
+
+document.querySelectorAll('.module-tab').forEach(b => b.addEventListener('click', () => setModule(b.dataset.module)));
+document.querySelectorAll('.gstep').forEach(b => b.addEventListener('click', () => showGTab(b.dataset.gtab)));
+$('gcShell').addEventListener('click', e => {
+  const jump = e.target.closest('[data-gjump]');
+  if (jump) { showGTab(jump.dataset.gjump); window.scrollTo(0, 0); return; }
+  const seg = e.target.closest('.seg button[data-fact]');
+  if (seg) { gcSetFact(seg.dataset.fact, seg.dataset.v === '' ? '' : seg.dataset.v === 'true'); return; }
+  const filt = e.target.closest('[data-gfilter]');
+  if (filt) { gc.filter = filt.dataset.gfilter; gcRenderSet(); return; }
+  const fact = e.target.closest('[data-gfact]');
+  if (fact) {
+    e.preventDefault();
+    showGTab('gc-profile');
+    const row = document.querySelector(`.gc-q[data-q="${CSS.escape(fact.dataset.gfact)}"]`);
+    if (row) { row.scrollIntoView({ block: 'center' }); row.style.outline = '2px solid var(--accent)'; setTimeout(() => { row.style.outline = ''; }, 1600); }
+    return;
+  }
+  const exp = e.target.closest('[data-gexport]');
+  if (exp) gcExport(exp.dataset.gexport);
+});
+$('gcShell').addEventListener('change', e => {
+  const el = e.target;
+  if (el.matches('select[data-fact]')) gcSetFact(el.dataset.fact, el.value);
+  else if (el.matches('input[type="number"][data-fact]')) gcSetFact(el.dataset.fact, el.value.trim() === '' ? '' : Number(el.value));
+  else if (el.name === 'gcScope') gcExportPreview();
+});
+['gcReaderSearch', 'gcReaderSection', 'gcReaderModality'].forEach(id => $(id).addEventListener('input', gcRenderReader));
+$('gcResetBtn').addEventListener('click', () => { gc.facts = {}; gcSaveFacts(); gcRenderQuestions(); gcEvaluate(); });
+$('gcExampleBtn').addEventListener('click', async () => {
+  await gcEnsureLoaded();
+  gc.facts = { ...GC_EXAMPLE };
+  gcSaveFacts(); gcRenderQuestions(); await gcEvaluate();
+  showGTab('gc-set'); window.scrollTo(0, 0);
+});
+$('gcDownloadRelease').addEventListener('click', async () => {
+  await gcEnsureLoaded();
+  downloadBlob(new Blob([JSON.stringify(gc.release, null, 2)], { type: 'application/json' }), `${gc.rid}_release_NOT_EFSA.json`);
+});
+$('gcGateOk').addEventListener('click', () => { try { localStorage.setItem(GC_ACK_KEY, '1'); } catch (e) {} $('gcGate').hidden = true; });
+$('gcGateBack').addEventListener('click', () => { $('gcGate').hidden = true; setModule('assess'); });
+(function gcInitFromHash() {
+  const m = window.location.hash.match(/^#guidance(?:\/([\w-]+))?$/);
+  if (m) setModule('guidance', m[1]);
+})();
 </script>
 </body>
 </html>
