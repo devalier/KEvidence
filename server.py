@@ -9,6 +9,7 @@ import csv
 import ipaddress
 import json
 import os
+import sys
 import re
 import sqlite3
 import unicodedata
@@ -2494,7 +2495,7 @@ async def query_openfoodtox(body: dict[str, Any]) -> dict[str, Any]:
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "aops": len(get_all_aops())}
+    return {"status": "ok", "aops": len(get_all_aops()), "guidance_releases": len(GUIDANCE_RELEASES)}
 
 
 @app.get("/api/aops")
@@ -3489,6 +3490,11 @@ def completeness_chat(query: str, workbench_context: dict) -> dict:
 # ---------------------------------------------------------------------------
 GUIDANCE_CODE_DIR = DATA_DIR / "guidance-code"
 GUIDANCE_RELEASES = gcmod.load_releases(GUIDANCE_CODE_DIR) if GUIDANCE_CODE_DIR.is_dir() else {}
+if not GUIDANCE_RELEASES:
+    # Not fatal (the other modules work), but say so: a deploy that skipped data/guidance-code is otherwise silent.
+    print(f"WARNING: no guidance-code release found under KEVIDENCE_HOME/data/guidance-code "
+          f"(KEVIDENCE_HOME={'set' if os.getenv('KEVIDENCE_HOME') else 'default'}); the Guidance module will be empty.",
+          file=sys.stderr)
 GC_EXPORT_FORMATS = ("md", "docx", "json")
 
 
