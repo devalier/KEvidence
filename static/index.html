@@ -2523,11 +2523,18 @@ function showGTab(tabId) {
 async function gcEnsureLoaded() {
   if (!gc.loading) {
     gc.loading = (async () => {
-      const list = await (await fetch(`${API_BASE}/guidance-code/releases`)).json();
+      const getJson = async url => {
+        const res = await fetch(url);
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 404 && /Not Found/i.test(data.detail || '')) throw new Error('the server does not know this module yet (restart it after deploying)');
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        return data;
+      };
+      const list = await getJson(`${API_BASE}/guidance-code/releases`);
       const meta = list.releases?.[0];
-      if (!meta) throw new Error('No release bundled');
+      if (!meta) throw new Error('no release on the server (data/guidance-code/ is missing or empty under KEVIDENCE_HOME)');
       gc.rid = meta.id;
-      gc.release = await (await fetch(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}`)).json();
+      gc.release = await getJson(`${API_BASE}/guidance-code/releases/${encodeURIComponent(gc.rid)}`);
       gc.blank = await gcPostEvaluate({}, false);
       const known = new Set(gc.release.facts.map(f => f.id));
       Object.keys(gc.facts).forEach(k => { if (!known.has(k)) delete gc.facts[k]; });
