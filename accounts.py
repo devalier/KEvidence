@@ -9,7 +9,7 @@ cannot be replayed as signed-in browsers. Signing out deletes the session row se
 Any verified email can sign in: the point is to keep out anonymous and casual browsing, and to know who
 did what (activity log), not to restrict testers.
 
-State lives in SQLite at $KEVIDENCE_STATE_DIR/accounts.db (default <KEVIDENCE_HOME>/data/state/).
+State lives in SQLite at $KEVIDENCE_STATE_DIR/accounts.db (default <KEVIDENCE_HOME>/data/state/; KEVIDENCE_HOME defaults to the code directory).
 """
 
 from __future__ import annotations
@@ -78,7 +78,7 @@ def session_cookie_name() -> str:
 
 
 def state_dir() -> Path:
-    home = Path(os.getenv("KEVIDENCE_HOME", "/var/www/kevidence"))
+    home = Path(os.getenv("KEVIDENCE_HOME") or Path(__file__).resolve().parent)  # same default as server.py
     d = Path(os.getenv("KEVIDENCE_STATE_DIR") or home / "data" / "state")
     if not d.exists():
         d.mkdir(parents=True, exist_ok=True)
