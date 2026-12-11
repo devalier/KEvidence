@@ -102,7 +102,14 @@ say "Checking configuration and bundled data"
 runuser -u "$SVC_USER" -- env -i PATH=/usr/bin:/bin HOME="$STATE_DIR" KEVIDENCE_STATE_DIR="$STATE_DIR" \
   bash -c 'set -a; . "$1"; set +a; unset KEVIDENCE_HOME; cd "$2" && exec .venv/bin/python server.py --check' \
   _ "$ENV_FILE" "$APP_DIR" \
-  || die "the check failed (message above); the running service was not changed. Roll back with: sudo $SELF $previous"
+  || {
+    if [ "$previous" != "$version" ]; then
+      echo "    restoring $previous on disk so a restart or reboot runs the version that is serving now" >&2
+      g checkout --quiet --detach "$previous"
+      "$APP_DIR/.venv/bin/python" -m pip install --quiet --disable-pip-version-check --require-hashes -r "$APP_DIR/requirements.txt"
+    fi
+    die "the check failed (message above); the running service was not changed. Fix it and run this script again"
+  }
 
 # --- systemd ---------------------------------------------------------------
 say "systemd unit"
