@@ -35,7 +35,7 @@ Open an issue or discussion on [GitHub](https://github.com/devalier/KEvidence), 
 git clone https://github.com/devalier/KEvidence.git && cd KEvidence
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt
-KEVIDENCE_HOME=$PWD python server.py      # http://127.0.0.1:3457
+python server.py                          # http://127.0.0.1:3457
 ```
 
 Open the page and sign in with any email address: without a mail transport configured, the one-time sign-in link is printed in the server console. Optionally add your own AI provider and key in *AI configuration*. Then try the fictional demo material (also linked from *Guide & samples*):
@@ -274,6 +274,7 @@ The Evidence Assistant uses the signed-in user's own AI configuration (see *Acco
 │   ├── aop_ke_mie_ao.tsv, aop_ke_ker.tsv, aop_ke_ec.tsv   # AOP events, KERs, event components
 │   ├── aopwiki_licence_filter.json    # Record of AOP-Wiki content removed for licence reasons
 │   └── aops/                          # Cached AOP text excerpts
+├── deploy/                            # Server install/update script, systemd unit, configuration template (docs/INSTALL.md)
 ├── tests/                             # Grounding guards, characterisation, sanitisation, accounts, AI configuration, licensing, Word export, HTTP security, hardening
 ├── .github/workflows/                 # pytest and pip-audit on every push
 ├── requirements.in, requirements-dev.in   # Direct dependencies (edit these)
@@ -284,6 +285,8 @@ The Evidence Assistant uses the signed-in user's own AI configuration (see *Acco
 ---
 
 ## Installation
+
+**Server (production):** follow [docs/INSTALL.md](docs/INSTALL.md). One script, `deploy/install.sh`, installs, updates and rolls back, and it checks that the new version runs. The steps below are for a development machine.
 
 ### 1. Clone the repository
 
@@ -308,10 +311,10 @@ python -m pip install -r requirements.txt
 ### 4. Run the application
 
 ```bash
-KEVIDENCE_HOME=$PWD python server.py
+python server.py
 ```
 
-It listens on `http://127.0.0.1:3457`. In development the sign-in link is printed in this console.
+It listens on `http://127.0.0.1:3457` (`PORT` to change it). In development the sign-in link is printed in this console. `python server.py --check` checks the configuration and bundled data without starting anything.
 
 ### 5. AI (optional, per user)
 
@@ -336,7 +339,7 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 - **Hostile documents:** uploads are parsed in memory and never written to the application's directories. DOCX, XLSX and ZIP files that would expand beyond their limits (decompression bombs) are refused; PDFs are capped in pages; page previews are capped in pixels; spreadsheet XML is parsed with `defusedxml`. The PDF libraries (PyMuPDF, pypdf) parse untrusted input in the server process: keep them updated (Dependabot and `pip-audit` are configured) and run the service as an unprivileged user with a memory limit (systemd `MemoryMax=`, or a container limit), so a parser bug or an oversized job ends that process instead of the host.
 - **Static files:** only files inside `static/` are served; absolute paths, `..` traversal (including percent-encoded), symlinks leading out and dotfiles are refused (`tests/test_server_security.py`).
 - **Headers:** `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy: same-origin` on every response (URLs, including sign-in links, never leave the site); `Cache-Control: no-store` on API and sign-in responses. The interactive API docs (`/docs`, `/openapi.json`) are disabled. The policy still allows inline scripts, because the single-page UI uses them; the UI therefore escapes everything it renders, including AI answers and document text.
-- **Paths:** `KEVIDENCE_HOME` (default `/var/www/kevidence`) sets where `data/` and `static/` are read from; `KEVIDENCE_STATE_DIR` (default `$KEVIDENCE_HOME/data/state`) holds `accounts.db` (users, sessions, activity, encrypted AI keys). The directory is created readable by the service user only. Back it up; never commit it. API answers do not reveal server paths.
+- **Paths:** `data/` and `static/` are read from the code's own directory, so an update can never replace one without the other. `KEVIDENCE_HOME` overrides that location; leave it unset unless you need it. The server refuses to start if the bundled files are missing there, and warns if it differs from the code directory; `KEVIDENCE_STATE_DIR` (default `$KEVIDENCE_HOME/data/state`) holds `accounts.db` (users, sessions, activity, encrypted AI keys). The directory is created readable by the service user only. Back it up; never commit it. API answers do not reveal server paths.
 
 ### Reverse proxy
 
@@ -466,7 +469,7 @@ export BIOACTIVITY_SQLITE_PATH="/path/to/bioactivity.db"
 | Endpoint | Method | Purpose |
 |---|---:|---|
 | `/auth/signin`, `/auth/email`, `/auth/verify`, `/auth/logout` | GET/POST | Email sign-in flow and sign-out (HTML forms). |
-| `/api/health` | GET | Health check and AOP count (no sign-in needed). |
+| `/api/health` | GET | Health check: running version (commit), AOP count, guidance releases (no sign-in needed). |
 | `/api/me` | GET | Signed-in user, administrator flag, their AI configuration (without key). |
 | `/api/activity?scope=mine\|all` | GET | Activity log (own; `all` for administrators). |
 | `/api/ai/providers`; `/api/ai/configs` (GET list, POST add and use); `/api/ai/configs/{id}/select`, `/test` (POST); `/api/ai/configs/{id}` (DELETE); `/api/ai/models` (POST) | GET/POST/DELETE | Per-user saved models, the one in use, connection test, provider model list. |

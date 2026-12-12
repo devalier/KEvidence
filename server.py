@@ -9,6 +9,7 @@ import csv
 import ipaddress
 import json
 import os
+import sys
 import re
 import sqlite3
 import unicodedata
@@ -34,12 +35,51 @@ import sanitisation as sanmod
 # ---------------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------------
-KEVIDENCE_HOME = Path(os.getenv("KEVIDENCE_HOME", "/var/www/kevidence"))
+CODE_DIR = Path(__file__).resolve().parent
+# data/ and static/ ship with the code, so by default they are read from the code's own directory: an update
+# then can never replace one without the other. Set KEVIDENCE_HOME only to serve them from another copy.
+KEVIDENCE_HOME = Path(os.getenv("KEVIDENCE_HOME") or CODE_DIR).resolve()
 DATA_DIR = KEVIDENCE_HOME / "data"
 STATIC_DIR = KEVIDENCE_HOME / "static"
+# Files every deployment needs; if one is missing the server stops at once instead of serving half a workbench.
+BUNDLED_FILES = ("static/index.html", "data/aop_ke_mie_ao.tsv", "data/aop_ke_ker.tsv", "data/aop_ke_ec.tsv",
+                 "data/guidance/domains.json")
+_missing = [f for f in BUNDLED_FILES if not (KEVIDENCE_HOME / f).is_file()]
+if not any((KEVIDENCE_HOME / "data" / "guidance-code").glob("*/*.json")):
+    _missing.append("data/guidance-code/<area>/*.json")
+if _missing:
+    raise SystemExit(f"KEvidence cannot start: KEVIDENCE_HOME ({KEVIDENCE_HOME}) lacks {', '.join(_missing)}. "
+                     "Unset KEVIDENCE_HOME to use the code's own directory, or deploy the whole repository there.")
 STATIC_ROOT = STATIC_DIR.resolve()
 AOP_CACHE_DIR = DATA_DIR / "aops"
 DB_PATH = DATA_DIR / "kevidence.db"
+
+
+
+def code_version(code_dir: Path = CODE_DIR) -> str:
+    """The deployed commit (12 hex digits), from a VERSION file or the git checkout; "unknown" otherwise.
+    /api/health reports it, so an update can be confirmed from outside: the running process, not the files."""
+    try:
+        return (code_dir / "VERSION").read_text(encoding="utf-8").strip()[:40] or "unknown"
+    except OSError:
+        pass
+    git = code_dir / ".git"
+    try:
+        head = (git / "HEAD").read_text(encoding="utf-8").strip()
+        if not head.startswith("ref: "):
+            return head[:12]
+        ref = head[5:]
+        if (git / ref).is_file():
+            return (git / ref).read_text(encoding="utf-8").strip()[:12]
+        for line in (git / "packed-refs").read_text(encoding="utf-8").splitlines():
+            if line.endswith(" " + ref):
+                return line.split()[0][:12]
+    except OSError:
+        pass
+    return "unknown"
+
+
+CODE_VERSION = code_version()
 
 app = FastAPI(title="KEvidence — Risk Assessment Workbench", docs_url=None, redoc_url=None, openapi_url=None)
 
@@ -59,6 +99,9 @@ if os.getenv("TRUST_PROXY", "").strip().lower() not in TRUE_VALUES + FALSE_VALUE
                              "use 1 or 0")
 if os.getenv("KEVIDENCE_CORS_ORIGINS", "").strip():
     _startup_warnings.append("KEVIDENCE_CORS_ORIGINS is no longer supported and is ignored: the API is same-origin only")
+if KEVIDENCE_HOME != CODE_DIR:
+    _startup_warnings.append(f"KEVIDENCE_HOME ({KEVIDENCE_HOME}) is not the code directory ({CODE_DIR}): "
+                             "data/ and static/ must be updated together with the code. Unset it unless you need it.")
 for _warning in _startup_warnings:
     print(f"WARNING: {_warning}")
 if accounts.mail_transport() == "console":
@@ -2494,7 +2537,7 @@ async def query_openfoodtox(body: dict[str, Any]) -> dict[str, Any]:
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "aops": len(get_all_aops())}
+    return {"status": "ok", "version": CODE_VERSION, "aops": len(get_all_aops()), "guidance_releases": len(GUIDANCE_RELEASES)}
 
 
 @app.get("/api/aops")
@@ -3488,7 +3531,7 @@ def completeness_chat(query: str, workbench_context: dict) -> dict:
 # Guidance as code (exploratory applicant module; NOT EFSA's guidance — see guidance_code.DISCLAIMER)
 # ---------------------------------------------------------------------------
 GUIDANCE_CODE_DIR = DATA_DIR / "guidance-code"
-GUIDANCE_RELEASES = gcmod.load_releases(GUIDANCE_CODE_DIR) if GUIDANCE_CODE_DIR.is_dir() else {}
+GUIDANCE_RELEASES = gcmod.load_releases(GUIDANCE_CODE_DIR)  # presence checked at start-up (BUNDLED_FILES)
 GC_EXPORT_FORMATS = ("md", "docx", "json")
 
 
@@ -3781,7 +3824,22 @@ async def serve_static(path: str):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def check_report() -> str:
+    """What `python server.py --check` prints: start-up has already passed every check when this runs."""
+    rows = [("version", CODE_VERSION), ("code", str(CODE_DIR)), ("KEVIDENCE_HOME", str(KEVIDENCE_HOME)),
+            ("state", str(accounts.state_dir())), ("production", "yes" if accounts.production() else "no"),
+            ("APP_URL", accounts.app_url()), ("mail", accounts.mail_transport()),
+            ("guidance releases", ", ".join(GUIDANCE_RELEASES) or "none"),
+            ("port", os.getenv("PORT", "3457"))]
+    return "\n".join(f"{k:<18} {v}" for k, v in rows) + "\nOK: configuration and bundled data are complete."
+
+
 if __name__ == "__main__":
+    if "--check" in sys.argv[1:]:
+        # Import got here, so the configuration and the bundled files passed; problems would have stopped it.
+        print(check_report())
+        sys.exit(0)
     import uvicorn
     # No "server: uvicorn" banner. X-Forwarded-* is honoured only from the local reverse proxy (uvicorn default).
-    uvicorn.run(app, host="127.0.0.1", port=3457, server_header=False)
+    # Loopback only: put a reverse proxy in front (README, Reverse proxy). PORT must match APP_URL in development.
+    uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "3457")), server_header=False)

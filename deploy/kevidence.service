@@ -1,0 +1,36 @@
+# systemd unit for KEvidence. deploy/install.sh installs it with @APP_DIR@ and @STATE_DIR@ filled in;
+# do not edit the copy in /etc/systemd/system (the next update overwrites it): use `systemctl edit kevidence`.
+[Unit]
+Description=KEvidence risk assessment workbench
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kevidence
+Group=kevidence
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=/etc/kevidence/kevidence.env
+# KEVIDENCE_HOME is left unset on purpose: data/ and static/ are read from the code directory.
+Environment=KEVIDENCE_STATE_DIR=@STATE_DIR@
+ExecStart=@APP_DIR@/.venv/bin/python @APP_DIR@/server.py
+Restart=on-failure
+RestartSec=5
+
+# Hardening (README, Deployment security)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# The code is read-only; the server writes its AOP cache under data/ and accounts and dossiers in the state directory.
+ReadWritePaths=@APP_DIR@/data @STATE_DIR@
+UMask=0077
+MemoryMax=4G
+
+[Install]
+WantedBy=multi-user.target
